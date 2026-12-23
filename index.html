@@ -39,7 +39,7 @@
   </header>
 
   <main class="page-wrap">
-    <!-- Refined Editorial Two-Channel Navigation Bar -->
+    <!-- Refined Editorial Three-Channel Navigation Bar -->
     <nav class="channel-nav" id="channelSelector" role="tablist" aria-label="占卜渠道切換">
       <button type="button" class="channel-tab active" data-channel="pure" role="tab" aria-selected="true">
         <span class="tab-ornament">✦</span>
@@ -49,6 +49,11 @@
       <button type="button" class="channel-tab" data-channel="fusion" role="tab" aria-selected="false">
         <span class="tab-ornament temple-orn">籤</span>
         <span>七王爺靈籤合參</span>
+      </button>
+      <span class="channel-divider" aria-hidden="true">·</span>
+      <button type="button" class="channel-tab" data-channel="yuelao" role="tab" aria-selected="false">
+        <span class="tab-ornament yuelao-orn">緣</span>
+        <span>霞海月老姻緣合參</span>
       </button>
     </nav>
     <p class="channel-subtitle" id="channelSubtitle">靜心洗牌與切牌，專注牌陣脈絡為你梳理當下狀態與行動方向。</p>
@@ -99,6 +104,15 @@
           <span>② 另開分頁前往東港鎮海宮求籤</span>
           <span class="sep">→</span>
           <span>③ 帶回 1～60 籤號 AI 雙軌合參</span>
+        </div>
+
+        <!-- Yue Lao Channel Flow Strip (Shown ONLY in Xiahai Temple Yue Lao Channel) -->
+        <div id="yuelaoFlowStrip" class="fusion-flow-strip yuelao-flow-strip hidden">
+          <span>① 站內洗牌抽牌</span>
+          <span class="sep">→</span>
+          <span>② 前往霞海城隍廟《你的在線月老》求籤</span>
+          <span class="sep">→</span>
+          <span>③ 帶回 1～100 籤號 AI 姻緣合參</span>
         </div>
 
         <!-- Two-Column Balanced Configuration -->
@@ -173,31 +187,6 @@
                 <button type="button" class="pill" data-timeframe="不限期間">不限期間</button>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- AI Persona Tone Selector (Original Signature Feature) -->
-        <div class="field-block">
-          <div class="field-label-row">
-            <span class="field-label">AI 解讀師角色語氣（抽牌後也可隨時切換重解）</span>
-          </div>
-          <div class="persona-grid" id="personaSelector">
-            <button type="button" class="persona-card active" data-persona="gentle">
-              <span class="persona-name">溫柔療癒占卜師</span>
-              <span class="persona-desc">柔和同理、安撫焦慮，溫暖陪你找到前進的力量</span>
-            </button>
-            <button type="button" class="persona-card" data-persona="humorous">
-              <span class="persona-name">直白幽默解籤人</span>
-              <span class="persona-desc">像親切懂事的廟口前輩，白話好懂又帶點機智幽默</span>
-            </button>
-            <button type="button" class="persona-card" data-persona="sharp">
-              <span class="persona-name">毒舌直白清醒派</span>
-              <span class="persona-desc">不灌心靈雞湯，一針見血點破盲點與最狠破局解法</span>
-            </button>
-            <button type="button" class="persona-card" data-persona="strategic">
-              <span class="persona-name">冷靜策略顧問</span>
-              <span class="persona-desc">客觀拆解風險、時間窗口與優先順序執行清單</span>
-            </button>
           </div>
         </div>
 
@@ -384,7 +373,6 @@
             >
               前往東港鎮海宮官網求籤 ↗
             </a>
-            <button type="button" id="btnCopyQuestion" class="pill full-w">複製我的問題</button>
             <a
               id="templeLotsListLink"
               href="https://www.8327777.org.tw/?act=menuinfo&ml_id=20260202001&cmd=list"
@@ -398,7 +386,49 @@
         </div>
       </div>
 
-      <!-- Step 3: Select Lot (Fusion Channel Only), Switch Tone & Interpret -->
+      <!-- Step 2B: Xiahai City God Temple Yue Lao Guide -->
+      <div id="step2YueLaoPanel" class="paper-card yuelao-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker yuelao-kicker">❧ 步驟二・台北霞海城隍廟《你的在線月老》（選填）</span>
+            <h2 class="section-heading">親赴官方線上月老求取姻緣籤，與牌陣交叉合參</h2>
+          </div>
+          <span class="saved-badge">✓ 牌陣已自動暫存，安心切換分頁</span>
+        </div>
+
+        <div class="temple-layout">
+          <div class="temple-desc">
+            <p>由你親自前往台北霞海城隍廟授權的《你的在線月老》誠心參拜擲筊，記下求得的籤號（第 1～100 籤）帶回下方合參：</p>
+            <ol class="temple-olist">
+              <li>進入網站後，誠心向霞海月老報上<strong>姓名、生日、現居地</strong>並選擇感情狀態。</li>
+              <li>專注心中的感情問題完成線上擲筊求籤，記下月老賜予的<strong>籤號（第 1～100 籤）</strong>。</li>
+              <li>回到本頁步驟三輸入或選擇籤號，系統會自動帶出完整雷雨師百首籤詩，啟動東西方姻緣合參！</li>
+            </ol>
+          </div>
+          <div class="temple-cta-col">
+            <a
+              id="yuelaoOfficialLink"
+              href="https://godoflove.cc/xiahai/start/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-yuelao-rect"
+            >
+              前往霞海城隍廟月老求籤 ↗
+            </a>
+            <a
+              id="yuelaoLotsListLink"
+              href="https://folk.tw/systems/guandi_lingqian/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="subtle-ext-link"
+            >
+              查看百首靈籤總覽 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Select Lot (Fusion / Yue Lao Channel), Switch Tone & Interpret -->
       <div id="step3Panel" class="paper-card hidden">
         <div class="card-head">
           <div>
@@ -408,14 +438,35 @@
           <span class="mode-text" id="modeIndicator">目前模式：東西方雙軌合參</span>
         </div>
 
-        <!-- Inline Quick Tone Switcher (No need to redraw cards!) -->
+        <!-- Inline AI Persona & Reading Depth Panel (Step 3 Only) -->
         <div class="inline-tone-bar">
-          <span class="tone-bar-label">解讀語氣：</span>
-          <div class="pill-group" id="inlinePersonaSelector">
-            <button type="button" class="pill pill-sm active" data-persona="gentle">溫柔療癒占卜師</button>
-            <button type="button" class="pill pill-sm" data-persona="humorous">直白幽默解籤人</button>
-            <button type="button" class="pill pill-sm" data-persona="sharp">毒舌直白清醒派</button>
-            <button type="button" class="pill pill-sm" data-persona="strategic">冷靜策略顧問</button>
+          <div class="field-block">
+            <span class="tone-bar-label">AI 解讀師角色語氣（可隨時切換重解）：</span>
+            <div class="persona-grid" id="inlinePersonaSelector">
+              <button type="button" class="persona-card active" data-persona="gentle">
+                <span class="persona-name">溫柔療癒占卜師</span>
+                <span class="persona-desc">柔和同理、安撫焦慮，溫暖陪你找到前進的力量</span>
+              </button>
+              <button type="button" class="persona-card" data-persona="humorous">
+                <span class="persona-name">直白幽默解籤人</span>
+                <span class="persona-desc">像超好聊又帶智慧的損友，白話好懂又接地氣</span>
+              </button>
+              <button type="button" class="persona-card" data-persona="sharp">
+                <span class="persona-name">毒舌直白清醒派</span>
+                <span class="persona-desc">火力全開零濾鏡，不灌半口雞湯，辛辣吐槽把你罵醒給最狠解法</span>
+              </button>
+              <button type="button" class="persona-card" data-persona="strategic">
+                <span class="persona-name">冷靜策略顧問</span>
+                <span class="persona-desc">客觀拆解風險、時間窗口與優先順序執行清單</span>
+              </button>
+            </div>
+          </div>
+          <div class="inline-bar-group">
+            <span class="tone-bar-label">AI 解讀篇幅：</span>
+            <div class="pill-group" id="inlineDepthSelector">
+              <button type="button" class="pill pill-sm" data-depth="brief">簡述版（快速看重點）</button>
+              <button type="button" class="pill pill-sm active" data-depth="detailed">詳細版（深度完整解析）</button>
+            </div>
           </div>
         </div>
 
@@ -450,10 +501,57 @@
           </div>
         </div>
 
+        <!-- Yue Lao Lot Input Block (1~100 Classical Lots — Shown ONLY in Yue Lao Channel) -->
+        <div id="yuelaoLotBlock" class="hidden">
+          <div class="lot-input-row">
+            <div class="lot-num-col">
+              <label for="yuelaoLotNumber" class="field-label">輸入籤號 (1~100)</label>
+              <input type="number" id="yuelaoLotNumber" class="elegant-input" min="1" max="100" placeholder="例：26" />
+            </div>
+            <div class="lot-sel-col">
+              <label for="yuelaoLotSelect" class="field-label">選擇向霞海月老求得的靈籤 (1~100)</label>
+              <select id="yuelaoLotSelect" class="elegant-select">
+                <option value="">-- 請選擇月老賜予的籤號 (1~100) --</option>
+              </select>
+            </div>
+            <button type="button" id="btnClearYueLao" class="pill pill-sm hidden">清除籤號</button>
+          </div>
+
+          <div class="lot-input-row">
+            <div class="yuelao-status-col">
+              <label for="yuelaoLoveStatus" class="field-label">目前感情狀態</label>
+              <select id="yuelaoLoveStatus" class="elegant-select">
+                <option value="單身求良緣">單身求良緣</option>
+                <option value="曖昧・心儀對象">曖昧・心儀對象</option>
+                <option value="穩定交往・想更進一步">穩定交往・想更進一步</option>
+                <option value="感情卡關・復合迷惘">感情卡關・復合迷惘</option>
+                <option value="其他感情緣分">其他感情緣分</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Romantic Red-Thread Yue Lao Slip Preview -->
+          <div id="yuelaoPreviewCard" class="lot-slip yuelao-slip hidden">
+            <div class="lot-slip-top">
+              <div class="lot-slip-left">
+                <span class="lot-seal yuelao-seal">霞海月老紅箋</span>
+                <strong id="yuelaoSlipNum" class="lot-slip-num">第 1 籤</strong>
+                <span id="yuelaoSlipFortune" class="lot-slip-attr"></span>
+              </div>
+              <span id="yuelaoSlipTitle" class="lot-slip-title"></span>
+            </div>
+            <blockquote id="yuelaoSlipPoem" class="lot-slip-poem yuelao-slip-poem"></blockquote>
+            <p id="yuelaoSlipStatus" class="lot-slip-meaning"></p>
+          </div>
+        </div>
+
         <!-- Interpret Action Buttons (Adapts Cleanly per Channel) -->
         <div class="interpret-row">
           <button type="button" id="btnInterpretFusion" class="btn-temple-rect" disabled>
             啟動東西方合參解讀
+          </button>
+          <button type="button" id="btnInterpretYueLao" class="btn-yuelao-rect hidden" disabled>
+            啟動月老 × 牌陣姻緣合參
           </button>
           <button type="button" id="btnInterpretPure" class="btn-primary-rect">
             開始 AI 牌陣解讀
@@ -487,20 +585,34 @@
         <div id="resultError" class="error-banner hidden"></div>
         <article id="resultMarkdown" class="reading-prose"></article>
 
-        <!-- Follow-up Conversation Box -->
+        <!-- Follow-up Conversation Box (Up to 2 Questions) -->
         <div id="followupSection" class="followup-box hidden">
           <div class="followup-head">
-            <span class="field-label" id="followupLabel">延伸追問（針對同一副牌陣繼續發問，免重抽牌）</span>
+            <span class="field-label" id="followupLabel">延伸追問（針對同一副牌陣可追問 2 題，免重抽牌）</span>
+            <span class="meta-chip" id="followupQuotaBadge">剩餘 2 / 2 題</span>
           </div>
-          <div class="followup-chips">
+          <div class="followup-chips" id="followupChipsRow">
             <button type="button" class="example-link followup-chip" data-q="我這週最該優先採取的具體第一步是什麼？">這週最優先的一步？</button>
             <button type="button" class="example-link followup-chip" id="followupChip2" data-q="這組牌陣裡，有沒有我還沒意識到的盲點或轉機線索？">有沒有忽略的盲點或轉機？</button>
             <button type="button" class="example-link followup-chip" data-q="如果我想讓結果往更好的方向發展，最該避免做哪件事？">最該避免做哪件事？</button>
           </div>
-          <div class="followup-input-row">
-            <input type="text" id="followupInput" class="elegant-input" maxlength="200" placeholder="輸入你想進一步追問的細節……" />
-            <button type="button" id="btnSendFollowup" class="btn-primary-rect btn-sm">送出追問</button>
+          <div id="followupFormWrap" class="followup-form-wrap">
+            <div class="followup-inputs-stack">
+              <div class="followup-input-line" id="followupRow1">
+                <span class="followup-num-tag">追問 1</span>
+                <input type="text" id="followupInput1" class="elegant-input" maxlength="200" placeholder="輸入第 1 個想進一步追問的細節……" />
+              </div>
+              <div class="followup-input-line" id="followupRow2">
+                <span class="followup-num-tag">追問 2</span>
+                <input type="text" id="followupInput2" class="elegant-input" maxlength="200" placeholder="選填：可一次填第 2 題一起送出，或先問完第 1 題再問……" />
+              </div>
+            </div>
+            <div class="followup-submit-row">
+              <span class="followup-hint" id="followupHintText">可一次輸入兩題連貫解析，或分次提問（第 2 題會延續第 1 題脈絡）</span>
+              <button type="button" id="btnSendFollowup" class="btn-primary-rect btn-sm">送出追問</button>
+            </div>
           </div>
+          <p id="followupDoneNote" class="followup-done-note hidden">本次牌陣的 2 次延伸追問已使用完畢；若想再深入新問題，可重新洗牌抽取新牌陣。</p>
           <div id="followupThread" class="followup-thread"></div>
         </div>
       </div>

@@ -5,6 +5,8 @@
 
   const TEMPLE_URL = 'https://www.8327777.org.tw/index.php';
   const LOTS_LIST_URL = 'https://www.8327777.org.tw/?act=menuinfo&ml_id=20260202001&cmd=list';
+  const YUELAO_URL = 'https://godoflove.cc/xiahai/start/';
+  const YUELAO_LOTS_LIST_URL = 'https://folk.tw/systems/guandi_lingqian/';
   const GEMINI_FALLBACK_MODELS = [
     'gemini-3.5-flash-lite',
     'gemini-3.5-flash',
@@ -50,13 +52,13 @@
     sharp: {
       label: '毒舌直白清醒派',
       instruction:
-        '角色類型：毒舌清醒型（關鍵字：犀利、坦率、獨立思考、現實、敢於戳破幻想）。\n' +
-        '- 角色定位：像一個嘴巴很壞但真的為你好、看不下去就會直接把你罵醒的摯友。\n' +
-        '- 個性特質：聰明、犀利、有主見，不喜歡自欺欺人，不會為了討好別人說好聽話，擅長觀察問題背後的矛盾。\n' +
-        '- 說話風格：直接、有態度、帶點毒舌和黑色幽默；可以吐槽、反問並毫不客氣指出盲點，但絕不做人身攻擊。\n' +
-        '- 解讀方式：不會只挑好聽的部分解釋，也不把所有不好的牌或籤硬拗成轉機；直接點出透露的警訊、限制與現實問題。\n' +
-        '- 核心原則：不迎合想聽的答案，不為了安慰而扭曲牌意或籤意；占卜與籤詩是參考，不是逃避現實的藉口。\n' +
-        '- 代表性語氣參考：「我直接講喔，這結果沒有在跟你保證會成功。你現在最大的問題可能不是運勢不好，而是太想趕快得到答案，所以一直反覆確認。問一次是求指引，問十次也不會讓事情加速啦！先把能控制的事情做好。」',
+        '角色類型：火力全開毒舌清醒型（關鍵字：嘴毒心善、零濾鏡、一針見血、黑色幽默、狠戳幻想、拒絕裝睡）。\n' +
+        '- 角色定位：像一個忍你很久、翻著白眼直接把你搖醒的毒舌摯友——嘴上毫不留情，但每一刀都精準砍在真正拖累你的問題上。\n' +
+        '- 個性特質：極度敏銳、嘴硬心直、對自我欺騙零容忍；一眼就能看穿「既要又要」「嘴上想改變身體很誠實」「假裝努力其實在逃避」的矛盾。\n' +
+        '- 說話風格：火力十足、犀利辛辣、善用冷面反問、神比喻與黑色幽默吐槽；句句短狠準，絕不講客套開場白，**嚴禁出現任何安撫雞湯、委婉鋪陳或『你已經很棒了』這類敷衍安慰**。注意：毒舌只針對『行為、執念、盲點與幻想』，絕不做人身侮辱或性別預設。\n' +
+        '- 解讀方式：好牌就直白說好在哪、別自己搞砸；壞牌或警訊牌絕不硬拗成『宇宙的考驗』或『成長的養分』，直接掀桌點出哪裡正在踩雷、哪裡是你自己在裝睡或自我感動。\n' +
+        '- 核心原則：寧可讓你看三秒覺得刺耳好痛、看完立刻清醒止損，也絕不講半句廉價好聽話害你繼續內耗。\n' +
+        '- 代表性語氣參考：「先別急著感動自己有多努力了，這副牌攤開來就寫著四個大字：你在裝睡。嘴上說想突破，實際上還在等奇蹟自己敲門——拜託，好運又不是外送，不會你躺著滑手機它就送上樓。這組牌已經把警訊甩到你臉上了：你現在卡住不是運勢差，而是你既想要好結果，又捨不得放掉手上的爛舒適圈。問一次是求指引，問十次叫逃避現實；把腦補收一收，今天先把下面這件事做完。」',
     },
     strategic: {
       label: '冷靜策略顧問',
@@ -71,10 +73,38 @@
     },
   };
 
+  const READING_DEPTH_PROFILES = {
+    brief: {
+      label: '簡述版',
+      instruction:
+        '【篇幅與深度設定：簡述版（精煉速讀）】\n' +
+        '- 請把整份解讀精簡控制在約 250～400 字以內（合參模式約 300～450 字以內），零廢話、直接給重點。\n' +
+        '- 切勿逐張展開課本牌義或長篇鋪陳；直接提煉整副牌陣（與籤詩）最關鍵的脈絡。\n' +
+        '- 結構請保持俐落三段：\n' +
+        '  1. `> 一句話核心結論`（開門見山點破答案）\n' +
+        '  2. **關鍵洞察**（2～3 條精簡條列，並用 `==...==` 標記 2 句最核心重點）\n' +
+        '  3. **立刻可做的下一步**（1～2 點具體行動建議）',
+      followupHint:
+        '請維持「簡述版」精煉風格，控制在約 120～220 字內直指核心回答，必要時標記 1～2 句 `==高光重點==`。',
+    },
+    detailed: {
+      label: '詳細版',
+      instruction:
+        '【篇幅與深度設定：詳細版（深度完整解析）】\n' +
+        '- 請完整展開牌陣結構、相鄰組合互動、潛在心理盲點、現實風險與發展推演，讓提問者獲得全面透徹的剖析。\n' +
+        '- 請提供清晰分層的 Markdown 標題、情境舉例與具體可執行的分階段行動清單，並搭配 `> 一句話核心結論` 與 3～4 句 `==高光重點==`。',
+      followupHint:
+        '請維持「詳細版」深度解析風格，針對追問拆解牌陣線索、盲點與具體作法，並適度標記 1～2 句 `==高光重點==`。',
+    },
+  };
+
+  const MAX_FOLLOWUPS = 2;
+
   const state = {
     availableCardArt: new Set(),
     decks: { tarot: [], lenormand: [] },
     lots: [],
+    yuelaoLots: [],
     view: 'setup',
     channelMode: 'pure',
     systemName: 'Tarot',
@@ -82,6 +112,7 @@
     category: '現職卡關',
     timeframe: '1 個月內',
     personaTone: 'gentle',
+    readingDepth: 'detailed',
     question: '',
     targetCount: 3,
     spreadLayout: 'linear',
@@ -95,7 +126,10 @@
     pickedCards: [],
     flippedSlots: [],
     lotNumber: '',
-    lastIncludeLot: false,
+    yuelaoNumber: '',
+    yuelaoLoveStatus: '單身求良緣',
+    yuelaoPoem: '',
+    lastOracleMode: 'none',
     interpretation: '',
     followups: [],
     isStreaming: false,
@@ -120,18 +154,20 @@
     channelSelector: $('channelSelector'),
     channelSubtitle: $('channelSubtitle'),
     fusionFlowStrip: $('fusionFlowStrip'),
+    yuelaoFlowStrip: $('yuelaoFlowStrip'),
     followupLabel: $('followupLabel'),
     followupChip2: $('followupChip2'),
     step3Kicker: $('step3Kicker'),
     step3Heading: $('step3Heading'),
     fusionLotBlock: $('fusionLotBlock'),
+    yuelaoLotBlock: $('yuelaoLotBlock'),
     systemSelector: $('systemSelector'),
     reversalToggleRow: $('reversalToggleRow'),
     allowReversalToggle: $('allowReversalToggle'),
     categorySelector: $('categorySelector'),
     timeframeSelector: $('timeframeSelector'),
-    personaSelector: $('personaSelector'),
     inlinePersonaSelector: $('inlinePersonaSelector'),
+    inlineDepthSelector: $('inlineDepthSelector'),
     btnRefineQuestion: $('btnRefineQuestion'),
     btnQuestionHelp: $('btnQuestionHelp'),
     questionHelpBox: $('questionHelpBox'),
@@ -178,9 +214,11 @@
     btnReshuffle: $('btnReshuffle'),
     spreadDisplay: $('spreadDisplay'),
     step2Panel: $('step2Panel'),
+    step2YueLaoPanel: $('step2YueLaoPanel'),
     templeOfficialLink: $('templeOfficialLink'),
     templeLotsListLink: $('templeLotsListLink'),
-    btnCopyQuestion: $('btnCopyQuestion'),
+    yuelaoOfficialLink: $('yuelaoOfficialLink'),
+    yuelaoLotsListLink: $('yuelaoLotsListLink'),
     step3Panel: $('step3Panel'),
     modeIndicator: $('modeIndicator'),
     lotNumberQuick: $('lotNumberQuick'),
@@ -192,7 +230,18 @@
     lotSlipTitle: $('lotSlipTitle'),
     lotSlipPoem: $('lotSlipPoem'),
     lotSlipMeaning: $('lotSlipMeaning'),
+    yuelaoLotNumber: $('yuelaoLotNumber'),
+    yuelaoLotSelect: $('yuelaoLotSelect'),
+    yuelaoLoveStatus: $('yuelaoLoveStatus'),
+    btnClearYueLao: $('btnClearYueLao'),
+    yuelaoPreviewCard: $('yuelaoPreviewCard'),
+    yuelaoSlipNum: $('yuelaoSlipNum'),
+    yuelaoSlipFortune: $('yuelaoSlipFortune'),
+    yuelaoSlipTitle: $('yuelaoSlipTitle'),
+    yuelaoSlipStatus: $('yuelaoSlipStatus'),
+    yuelaoSlipPoem: $('yuelaoSlipPoem'),
     btnInterpretFusion: $('btnInterpretFusion'),
+    btnInterpretYueLao: $('btnInterpretYueLao'),
     btnInterpretPure: $('btnInterpretPure'),
     btnCopyPrompt: $('btnCopyPrompt'),
     promptDrawer: $('promptDrawer'),
@@ -206,7 +255,15 @@
     resultError: $('resultError'),
     resultMarkdown: $('resultMarkdown'),
     followupSection: $('followupSection'),
-    followupInput: $('followupInput'),
+    followupQuotaBadge: $('followupQuotaBadge'),
+    followupChipsRow: $('followupChipsRow'),
+    followupFormWrap: $('followupFormWrap'),
+    followupRow1: $('followupRow1'),
+    followupRow2: $('followupRow2'),
+    followupInput1: $('followupInput1'),
+    followupInput2: $('followupInput2'),
+    followupHintText: $('followupHintText'),
+    followupDoneNote: $('followupDoneNote'),
     btnSendFollowup: $('btnSendFollowup'),
     followupThread: $('followupThread'),
     journalModal: $('journalModal'),
@@ -245,6 +302,10 @@
 
   function getPersonaProfile(tone) {
     return PERSONA_PROFILES[tone] || PERSONA_PROFILES.gentle;
+  }
+
+  function getDepthProfile(depth) {
+    return READING_DEPTH_PROFILES[depth] || READING_DEPTH_PROFILES.detailed;
   }
 
   function getCardArtPath(card) {
@@ -350,15 +411,27 @@
     }));
   }
 
-  function buildReadingPromptLocal(includeLot) {
+  function getSelectedYueLaoLot() {
+    if (!state.yuelaoNumber) return null;
+    return state.yuelaoLots.find((item) => String(item.number) === String(state.yuelaoNumber)) || null;
+  }
+
+  function hasYueLaoInput() {
+    return Boolean(getSelectedYueLaoLot());
+  }
+
+  function buildReadingPromptLocal(oracleMode) {
     const cards = formatCardsForPrompt(state.pickedCards);
     const count = cards.length;
     const todayStr = formatToday();
     const persona = getPersonaProfile(state.personaTone);
+    const depth = getDepthProfile(state.readingDepth);
     const selectedLot =
-      includeLot && state.lotNumber
+      oracleMode === 'fusion' && state.lotNumber
         ? state.lots.find((l) => String(l.number) === String(state.lotNumber)) || null
         : null;
+    const selectedYueLao = !selectedLot && oracleMode === 'yuelao' ? getSelectedYueLaoLot() : null;
+    const useYueLao = Boolean(selectedYueLao);
 
     const systemDisplay =
       state.systemName === 'Tarot' ? '塔羅牌 (Tarot)' : '雷諾曼 (Lenormand)';
@@ -449,6 +522,18 @@
       const headerMeta = `第 ${selectedLot.number} 籤（${selectedLot.ganzhi}） — ${selectedLot.title}`;
       const attrLine = selectedLot.attribute ? `- 籤屬：${selectedLot.attribute}\n` : '';
       const meaningLine = selectedLot.meaning ? `- 基礎解曰：${selectedLot.meaning}\n` : '';
+      const structureGuide =
+        state.readingDepth === 'brief'
+          ? '請依「簡述版」精煉結構作答（全文約 300～450 字內）：\n' +
+            '1. `> 一句話共鳴結論`：直指牌陣與七王爺籤詩最核心的共鳴或提醒。\n' +
+            '2. **東西方核心對照**（2～3 點精簡條列）：一句白話說完七王爺對外在時機的提醒，再點出牌陣反映的當下核心關鍵。\n' +
+            '3. **具體下一步**（1～2 點）：整合內外局勢，給出現在最該做的一件事。'
+          : '請依以下 4 個結構作答（使用清晰 Markdown 標題與條列）：\n' +
+            '1. **一句話總結（核心共鳴點）**：指出牌陣與七王爺籤詩之間最核心的共鳴點或張力是什麼。\n' +
+            '2. **七王爺的提醒（外在時機與大方向）**：白話解析籤詩內容與典故，著重於外在環境、時機與神明提點。\n' +
+            '3. **牌陣的洞察（事件結構與內在現況）**：依上方牌陣規則深入解讀當下局勢、心理狀態、盲點或阻礙。\n' +
+            '4. **東西方整合結論與具體行動建議**：說明「外在時機（籤詩）」與「內在結構／行動（牌陣）」如何互補；若看似矛盾（例如籤詩說等待、牌陣說行動），請以「內在準備 vs 外在時機」的邏輯圓融統合，給出具體可行的下一步。';
+
       fusionSection =
         '\n\n---\n' +
         '【七王爺靈籤合參（自動啟用）】\n' +
@@ -457,20 +542,48 @@
         attrLine +
         `- 籤詩：${selectedLot.poem}\n` +
         meaningLine +
-        '\n請依以下 4 個結構作答（使用清晰 Markdown 標題與條列）：\n' +
-        '1. **一句話總結（核心共鳴點）**：指出牌陣與七王爺籤詩之間最核心的共鳴點或張力是什麼。\n' +
-        '2. **七王爺的提醒（外在時機與大方向）**：白話解析籤詩內容與典故，著重於外在環境、時機與神明提點。\n' +
-        '3. **牌陣的洞察（事件結構與內在現況）**：依上方牌陣規則深入解讀當下局勢、心理狀態、盲點或阻礙。\n' +
-        '4. **東西方整合結論與具體行動建議**：說明「外在時機（籤詩）」與「內在結構／行動（牌陣）」如何互補；若看似矛盾（例如籤詩說等待、牌陣說行動），請以「內在準備 vs 外在時機」的邏輯圓融統合，給出具體可行的下一步。';
+        '\n' +
+        structureGuide;
+    } else if (useYueLao) {
+      let headerMeta = `第 ${selectedYueLao.number} 籤`;
+      if (selectedYueLao.fortune) headerMeta += `（${selectedYueLao.fortune}）`;
+      if (selectedYueLao.title) headerMeta += ` — 典故：${selectedYueLao.title}`;
+      const ylLines = [`- 月老靈籤（雷雨師一百籤）：${headerMeta}`];
+      if (state.yuelaoLoveStatus) ylLines.push(`- 感情狀態：${state.yuelaoLoveStatus}`);
+      ylLines.push(`- 籤詩原文：${selectedYueLao.poem}`);
+      if (state.yuelaoPoem.trim()) ylLines.push(`- 補充指引或備註：${state.yuelaoPoem.trim()}`);
+      const ylStructure =
+        state.readingDepth === 'brief'
+          ? '請依「簡述版」精煉結構作答（全文約 300～450 字內）：\n' +
+            '1. `> 一句話姻緣核心結論`：直指牌陣與霞海月老籤之間最核心的感情訊號或共鳴。\n' +
+            '2. **月老紅線 × 牌陣重點對照**（2～3 點精簡條列）：一句白話說完月老籤詩與典故對緣分時機的提點，再點出牌陣反映的雙方互動現況或盲點。\n' +
+            '3. **具體感情行動**（1～2 點）：給出接下來在互動或心態上最該做的一件事。'
+          : '請依以下 4 個結構作答（使用清晰 Markdown 標題與條列）：\n' +
+            '1. **一句話總結（姻緣核心共鳴點）**：指出西方牌陣與霞海月老靈籤之間最核心的感情共鳴點或張力。\n' +
+            '2. **霞海月老的紅線提點（籤詩典故與緣分時機）**：白話解析這首雷雨師靈籤的詩意與歷史典故，著重在感情緣分、桃花與外在時機的提醒。\n' +
+            '3. **牌陣的深層洞察（互動結構與內在狀態）**：依上方牌陣規則深入拆解雙方心態、互動卡點、潛在盲點或轉機。\n' +
+            '4. **月老 × 牌陣整合結論與具體感情行動建議**：將「緣分外在時機（月老籤）」與「當下互動與自我調整（牌陣）」圓融統合，給出具體可執行的相處或脫單下一步。';
+
+      fusionSection =
+        '\n\n---\n' +
+        '【台北霞海城隍廟月老靈籤合參（自動啟用）】\n' +
+        '使用者已親自前往台北霞海城隍廟線上參拜平台《你的在線月老》向月老求得靈籤（雷雨師一百籤），請將下方籤詩與上方牌陣進行「東西方姻緣神諭交叉合參」（提醒：不可預設提問者或對象的性別，一律使用中性稱呼「你」「對方」）：\n' +
+        ylLines.join('\n') +
+        '\n\n' +
+        ylStructure;
     }
 
     const roleHeader = selectedLot
       ? `你是一位同時精通「西方 ${systemDisplay} 占卜心理與牌陣結構」與「台灣傳統六十甲子籤（東港鎮海宮七王爺靈籤）」的解讀師。`
+      : useYueLao
+      ? `你是一位同時精通「西方 ${systemDisplay} 關係牌陣與心理洞察」與「台北霞海城隍廟月老姻緣籤詩解讀」的感情神諭解讀師。`
       : `你是一位精通 ${systemDisplay} 牌陣結構與情境分析的占卜解讀師。`;
 
     const modeHint = selectedLot
       ? '請以「牌陣 × 七王爺籤詩」雙軌合參視角作答。'
-      : `請以純 ${systemDisplay} 問事視角作答，不要提及求籤或合參，並以清晰的 Markdown 段落呈現「核心結論、牌陣脈絡解析、具體行動建議」。`;
+      : useYueLao
+      ? '請以「牌陣 × 霞海月老靈籤」東西方姻緣雙軌合參視角作答。'
+      : `請以純 ${systemDisplay} 問事視角作答，不要提及求籤、七王爺、月老或合參，並以清晰的 Markdown 段落呈現「核心結論、牌陣脈絡解析、具體行動建議」。`;
 
     const questionText =
       state.question.trim() ||
@@ -478,6 +591,7 @@
 
     const metaLines = [
       `【解讀師風格】${persona.label}`,
+      `【解讀篇幅】${depth.label}`,
       `【問題】${questionText}`,
       `【占卜日期】${todayStr}`,
       `【占卜主題】${state.category}`,
@@ -494,6 +608,7 @@
     return (
       `${roleHeader}\n\n` +
       `${GENDER_NEUTRAL_RULE}\n\n` +
+      `${depth.instruction}\n\n` +
       `【AI 解讀師角色設定 — ${persona.label}】\n${persona.instruction}\n\n` +
       `我想透過 ${systemDisplay} 占卜以下問題（${modeHint}）：\n\n` +
       metaLines.join('\n') +
@@ -503,24 +618,40 @@
     );
   }
 
-  function buildFollowupPromptLocal(basePrompt, previousReading, followupQuestion) {
+  function buildFollowupPromptLocal(basePrompt, previousReading, followupQuestion, previousFollowups = []) {
     const persona = getPersonaProfile(state.personaTone);
+    const depth = getDepthProfile(state.readingDepth);
+    let historyBlock = '';
+    if (previousFollowups.length) {
+      const lines = ['\n【前次延伸追問紀錄】'];
+      previousFollowups.forEach((item, idx) => {
+        if (item.q && item.a) {
+          lines.push(`追問 ${idx + 1}：${item.q.trim()}\n回應 ${idx + 1}：${item.a.trim()}`);
+        }
+      });
+      if (lines.length > 1) historyBlock = lines.join('\n\n') + '\n';
+    }
     return (
       `${basePrompt}\n\n` +
       '---\n' +
       '【前次完整解讀摘要】\n' +
-      `${previousReading.trim()}\n\n` +
+      `${previousReading.trim()}\n` +
+      `${historyBlock}\n` +
       '---\n' +
       `${GENDER_NEUTRAL_RULE}\n` +
-      `【使用者延伸追問】（請維持「${persona.label}」角色設定與說話風格回應）\n` +
+      `【使用者延伸追問】（請維持「${persona.label}」角色設定與說話風格回應；${depth.followupHint}）\n` +
       `${followupQuestion.trim()}\n\n` +
-      '請直接根據上述同一副牌陣（若有合參則一併結合同一支七王爺靈籤）回答這個延伸追問，不必重複前文已說過的基礎介紹，給出精準、具體、有幫助的補充解析。'
+      '請直接根據上述同一副牌陣（若有搭配七王爺靈籤或霞海月老靈籤合參，則一併結合同一支籤詩）回答這個延伸追問，不必重複前文已說過的基礎介紹，給出精準、具體、有幫助的補充解析。'
     );
   }
 
   // =========================================================
   // DIRECT BROWSER -> GEMINI SSE STREAMING WITH 503 FALLBACK
   // =========================================================
+  function sleepMs(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
   async function streamGeminiDirect(promptText, onDelta) {
     const apiKey = getSavedApiKey();
     if (!apiKey) {
@@ -530,71 +661,81 @@
     }
 
     let lastErr = null;
-    for (const model of GEMINI_FALLBACK_MODELS) {
-      let emitted = false;
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(
-          apiKey
-        )}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: promptText }] }],
-            generationConfig: { temperature: 0.75 },
-          }),
-          signal: state.abortController.signal,
-        });
+    const retryDelays = [0, 1500, 3000];
+    for (const delay of retryDelays) {
+      if (delay > 0) await sleepMs(delay);
+      for (const model of GEMINI_FALLBACK_MODELS) {
+        let emitted = false;
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(
+            apiKey
+          )}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.75 },
+            }),
+            signal: state.abortController.signal,
+          });
 
-        if (!res.ok) {
-          const errJson = await res.json().catch(() => ({}));
-          const msg = errJson?.error?.message || `HTTP ${res.status}`;
-          if ((res.status === 503 || res.status === 404) && !emitted) {
-            lastErr = new Error(`${model}: ${msg}`);
-            continue;
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = errJson?.error?.message || `HTTP ${res.status}`;
+            if ((res.status === 503 || res.status === 429 || res.status === 404) && !emitted) {
+              lastErr = new Error(`${model}: ${msg}`);
+              continue;
+            }
+            throw new Error(`Gemini API 錯誤 (${res.status})：${msg}`);
           }
-          throw new Error(`Gemini API 錯誤 (${res.status})：${msg}`);
-        }
 
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder('utf-8');
-        let buffer = '';
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
 
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-          const blocks = buffer.split(/\r?\n\r?\n/);
-          buffer = blocks.pop() || '';
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const blocks = buffer.split(/\r?\n\r?\n/);
+            buffer = blocks.pop() || '';
 
-          for (const block of blocks) {
-            const dataLines = block
-              .split(/\r?\n/)
-              .filter((l) => l.startsWith('data:'))
-              .map((l) => l.slice(5).trim())
-              .filter(Boolean);
-            if (!dataLines.length) continue;
-            const rawJson = dataLines.join('\n');
-            if (rawJson === '[DONE]') continue;
-            const parsed = JSON.parse(rawJson);
-            const parts = parsed?.candidates?.[0]?.content?.parts || [];
-            for (const part of parts) {
-              if (part.text) {
-                emitted = true;
-                onDelta(part.text);
+            for (const block of blocks) {
+              const dataLines = block
+                .split(/\r?\n/)
+                .filter((l) => l.startsWith('data:'))
+                .map((l) => l.slice(5).trim())
+                .filter(Boolean);
+              if (!dataLines.length) continue;
+              const rawJson = dataLines.join('\n');
+              if (rawJson === '[DONE]') continue;
+              const parsed = JSON.parse(rawJson);
+              const parts = parsed?.candidates?.[0]?.content?.parts || [];
+              for (const part of parts) {
+                if (part.text) {
+                  emitted = true;
+                  onDelta(part.text);
+                }
               }
             }
           }
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          lastErr = err;
+          const msg = String(err.message || '');
+          const isTransient =
+            msg.includes('503') ||
+            msg.includes('UNAVAILABLE') ||
+            msg.includes('429') ||
+            msg.includes('404') ||
+            msg.toLowerCase().includes('high demand');
+          if (!emitted && isTransient) {
+            continue;
+          }
+          throw err;
         }
-        return;
-      } catch (err) {
-        if (err.name === 'AbortError') throw err;
-        lastErr = err;
-        const msg = String(err.message || '');
-        if (!emitted && (msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('404'))) {
-          continue;
-        }
-        throw err;
       }
     }
     if (lastErr) throw lastErr;
@@ -624,21 +765,32 @@
   function addCurrentToJournal(silent = false) {
     if (!state.pickedCards.length) return;
     const list = loadJournal();
-    const lot = state.lotNumber
-      ? state.lots.find((l) => String(l.number) === String(state.lotNumber))
-      : null;
+    const lot =
+      state.lastOracleMode === 'fusion' && state.lotNumber
+        ? state.lots.find((l) => String(l.number) === String(state.lotNumber))
+        : null;
+    const ylLot = state.lastOracleMode === 'yuelao' ? getSelectedYueLaoLot() : null;
+    const yuelaoLabel = ylLot
+      ? `霞海月老 第 ${ylLot.number} 籤（${ylLot.fortune}）${ylLot.title}`
+      : '';
 
     const entry = {
       id: `j-${Date.now()}`,
       createdAt: new Date().toLocaleString('zh-TW', { hour12: false }),
+      channelMode: state.channelMode,
       systemName: state.systemName,
       category: state.category,
       timeframe: state.timeframe,
       personaTone: state.personaTone,
+      readingDepth: state.readingDepth,
       question: state.question.trim() || `（${state.category}・${state.timeframe}指引）`,
       cards: state.pickedCards,
-      lotNumber: state.lotNumber,
-      lotLabel: lot ? `第 ${lot.number} 籤（${lot.ganzhi}）${lot.title}` : '',
+      lotNumber: lot ? state.lotNumber : '',
+      lotLabel: lot ? `🏮 第 ${lot.number} 籤（${lot.ganzhi}）${lot.title}` : yuelaoLabel ? `❤️ ${yuelaoLabel}` : '',
+      yuelaoNumber: ylLot ? state.yuelaoNumber : '',
+      yuelaoLoveStatus: ylLot ? state.yuelaoLoveStatus : '',
+      yuelaoPoem: ylLot ? state.yuelaoPoem : '',
+      lastOracleMode: state.lastOracleMode,
       interpretation: state.interpretation,
       followups: state.followups,
     };
@@ -667,7 +819,7 @@
       div.innerHTML = `
         <div class="journal-entry-top">
           <span>${escapeHtml(entry.createdAt)} · ${escapeHtml(entry.category)} · ${escapeHtml(getPersonaProfile(entry.personaTone).label)}</span>
-          <span>${entry.lotLabel ? `🏮 ${escapeHtml(entry.lotLabel)}` : '純牌陣'}</span>
+          <span>${entry.lotLabel ? escapeHtml(entry.lotLabel) : '純牌陣'}</span>
         </div>
         <p class="journal-entry-q">${escapeHtml(entry.question)}</p>
         <div class="journal-entry-cards">抽牌：${escapeHtml(cardNames)}</div>
@@ -679,16 +831,26 @@
       `;
 
       div.querySelector('.btn-j-load').addEventListener('click', () => {
+        state.channelMode = ['pure', 'fusion', 'yuelao'].includes(entry.channelMode)
+          ? entry.channelMode
+          : entry.lotNumber
+          ? 'fusion'
+          : 'pure';
         state.systemName = entry.systemName || 'Tarot';
-        state.category = entry.category || '工作';
-        state.timeframe = entry.timeframe || '接下來一個月';
+        state.category = entry.category || '現職卡關';
+        state.timeframe = entry.timeframe || '1 個月內';
         state.personaTone = entry.personaTone || 'gentle';
+        state.readingDepth = entry.readingDepth === 'brief' ? 'brief' : 'detailed';
         state.question = entry.question || '';
         state.pickedCards = entry.cards || [];
         state.targetCount = state.pickedCards.length || 3;
         state.spreadLayout = state.targetCount === 9 ? 'box_of_9' : 'linear';
         state.flippedSlots = state.pickedCards.map((_, i) => i);
         state.lotNumber = entry.lotNumber || '';
+        state.yuelaoNumber = entry.yuelaoNumber || '';
+        state.yuelaoLoveStatus = entry.yuelaoLoveStatus || '單身求良緣';
+        state.yuelaoPoem = entry.yuelaoPoem || '';
+        state.lastOracleMode = entry.lastOracleMode || (entry.lotNumber ? 'fusion' : 'none');
         state.interpretation = entry.interpretation || '';
         state.followups = Array.isArray(entry.followups) ? entry.followups : [];
         state.phase = 'done';
@@ -738,6 +900,7 @@
       category: state.category,
       timeframe: state.timeframe,
       personaTone: state.personaTone,
+      readingDepth: state.readingDepth,
       question: state.question,
       targetCount: state.targetCount,
       spreadLayout: state.spreadLayout,
@@ -749,7 +912,10 @@
       pickedCards: state.pickedCards,
       flippedSlots: state.flippedSlots,
       lotNumber: state.lotNumber,
-      lastIncludeLot: state.lastIncludeLot,
+      yuelaoNumber: state.yuelaoNumber,
+      yuelaoLoveStatus: state.yuelaoLoveStatus,
+      yuelaoPoem: state.yuelaoPoem,
+      lastOracleMode: state.lastOracleMode,
       interpretation: state.interpretation,
       followups: state.followups,
     };
@@ -765,7 +931,9 @@
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== 'object') return false;
 
-      state.channelMode = saved.channelMode === 'fusion' ? 'fusion' : 'pure';
+      state.channelMode = ['pure', 'fusion', 'yuelao'].includes(saved.channelMode)
+        ? saved.channelMode
+        : 'pure';
       state.systemName = saved.systemName === 'Lenormand' ? 'Lenormand' : 'Tarot';
       state.allowReversal =
         state.systemName === 'Tarot' ? Boolean(saved.allowReversal ?? true) : false;
@@ -774,6 +942,7 @@
       state.category = validCats.includes(saved.category) ? saved.category : '現職卡關';
       state.timeframe = validTimes.includes(saved.timeframe) ? saved.timeframe : '1 個月內';
       state.personaTone = PERSONA_PROFILES[saved.personaTone] ? saved.personaTone : 'gentle';
+      state.readingDepth = saved.readingDepth === 'brief' ? 'brief' : 'detailed';
       state.question = saved.question || '';
       state.targetCount = [1, 3, 5, 7, 9].includes(Number(saved.targetCount))
         ? Number(saved.targetCount)
@@ -788,7 +957,14 @@
       state.pickedCards = Array.isArray(saved.pickedCards) ? saved.pickedCards : [];
       state.flippedSlots = Array.isArray(saved.flippedSlots) ? saved.flippedSlots : [];
       state.lotNumber = saved.lotNumber ? String(saved.lotNumber) : '';
-      state.lastIncludeLot = Boolean(saved.lastIncludeLot);
+      state.yuelaoNumber = saved.yuelaoNumber ? String(saved.yuelaoNumber) : '';
+      state.yuelaoLoveStatus = saved.yuelaoLoveStatus || '單身求良緣';
+      state.yuelaoPoem = saved.yuelaoPoem ? String(saved.yuelaoPoem) : '';
+      state.lastOracleMode = ['none', 'fusion', 'yuelao'].includes(saved.lastOracleMode)
+        ? saved.lastOracleMode
+        : saved.lastIncludeLot
+        ? 'fusion'
+        : 'none';
       state.interpretation = saved.interpretation || '';
       state.followups = Array.isArray(saved.followups) ? saved.followups : [];
 
@@ -825,50 +1001,68 @@
   }
 
   function syncPersonaSelectors() {
-    els.personaSelector.querySelectorAll('.persona-card').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.persona === state.personaTone);
-    });
-    els.inlinePersonaSelector.querySelectorAll('.pill').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.persona === state.personaTone);
-    });
+    if (els.inlinePersonaSelector) {
+      els.inlinePersonaSelector.querySelectorAll('[data-persona]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.persona === state.personaTone);
+      });
+    }
+    if (els.inlineDepthSelector) {
+      els.inlineDepthSelector.querySelectorAll('[data-depth]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.depth === state.readingDepth);
+      });
+    }
   }
 
   function renderChannelNav() {
     const isFusion = state.channelMode === 'fusion';
+    const isYueLao = state.channelMode === 'yuelao';
     els.channelSelector.querySelectorAll('.channel-tab').forEach((btn) => {
       const isAct = btn.dataset.channel === state.channelMode;
       btn.classList.toggle('active', isAct);
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
     if (els.brandSub) {
-      els.brandSub.textContent = isFusion
+      els.brandSub.textContent = isFusion || isYueLao
         ? '東西方神諭合參，為你指點迷津。'
         : '塔羅・雷諾曼牌陣占卜，為你梳理當下指引。';
     }
     if (els.channelSubtitle) {
       els.channelSubtitle.textContent = isFusion
         ? '站內抽牌暫存後，親赴東港鎮海宮求籤，由東西方神諭交叉解讀。'
+        : isYueLao
+        ? '站內洗牌定錨後，親赴台北霞海城隍廟《你的在線月老》求籤，東西方姻緣神諭交叉合參。'
         : '靜心洗牌與切牌，專注牌陣脈絡為你梳理當下狀態與行動方向。';
     }
     if (els.fusionFlowStrip) {
       els.fusionFlowStrip.classList.toggle('hidden', !isFusion);
     }
+    if (els.yuelaoFlowStrip) {
+      els.yuelaoFlowStrip.classList.toggle('hidden', !isYueLao);
+    }
     if (els.restoredBannerText) {
       els.restoredBannerText.textContent = isFusion
         ? '已自動還原稍早暫存的問題與牌陣，您可以直接繼續前往七王爺官網求籤或啟動解讀。'
+        : isYueLao
+        ? '已自動還原稍早暫存的問題與牌陣，您可以直接前往《你的在線月老》求籤或貼回月老籤詩合參。'
         : '已自動還原稍早暫存的問題與牌陣，您可以直接檢視牌面或啟動 AI 解讀。';
     }
     if (els.followupLabel) {
       els.followupLabel.textContent = isFusion
-        ? '延伸追問（針對同一副牌陣與籤詩繼續發問，免重抽牌）'
-        : '延伸追問（針對同一副牌陣繼續發問，免重抽牌）';
+        ? '延伸追問（針對同一副牌陣與七王爺籤詩可追問 2 題，免重抽牌）'
+        : isYueLao
+        ? '延伸追問（針對同一副牌陣與霞海月老籤可追問 2 題，免重抽牌）'
+        : '延伸追問（針對同一副牌陣可追問 2 題，免重抽牌）';
     }
     if (els.followupChip2) {
       els.followupChip2.dataset.q = isFusion
         ? '這組牌與籤詩裡，有沒有我還沒意識到的盲點或貴人線索？'
+        : isYueLao
+        ? '這組牌與月老籤裡，有沒有我還沒察覺的互動盲點或緣分契機？'
         : '這組牌陣裡，有沒有我還沒意識到的盲點或轉機線索？';
       els.followupChip2.textContent = isFusion
         ? '有沒有忽略的盲點或貴人？'
+        : isYueLao
+        ? '有沒有忽略的互動盲點或緣分契機？'
         : '有沒有忽略的盲點或轉機？';
     }
   }
@@ -932,14 +1126,20 @@
   }
 
   function renderSummaryStrip() {
-    const isFusion = state.channelMode === 'fusion';
+    const channelLabel =
+      state.channelMode === 'fusion'
+        ? '七王爺靈籤合參'
+        : state.channelMode === 'yuelao'
+        ? '霞海月老姻緣合參'
+        : '純牌陣占卜';
     const tags = [
-      isFusion ? '七王爺靈籤合參' : '純牌陣占卜',
+      channelLabel,
       state.systemName === 'Tarot' ? '塔羅牌' : '雷諾曼',
       state.category,
       state.timeframe,
       state.targetCount === 9 ? '9 宮格' : `${state.targetCount} 張`,
       getPersonaProfile(state.personaTone).label,
+      getDepthProfile(state.readingDepth).label,
     ].filter(Boolean);
 
     els.summaryTags.innerHTML = tags
@@ -1023,7 +1223,11 @@
 
     const doneReady = state.phase === 'done' && state.pickedCards.length === state.targetCount;
     const isFusion = state.channelMode === 'fusion';
+    const isYueLao = state.channelMode === 'yuelao';
     els.step2Panel.classList.toggle('hidden', !(doneReady && isFusion));
+    if (els.step2YueLaoPanel) {
+      els.step2YueLaoPanel.classList.toggle('hidden', !(doneReady && isYueLao));
+    }
     els.step3Panel.classList.toggle('hidden', !doneReady);
 
     if (doneReady) {
@@ -1032,21 +1236,31 @@
       renderSpreadCards();
       renderChannelStep3UI();
       renderLotPreview();
+      renderYueLaoPreview();
     }
   }
 
   function renderChannelStep3UI() {
     const isFusion = state.channelMode === 'fusion';
+    const isYueLao = state.channelMode === 'yuelao';
     els.fusionLotBlock.classList.toggle('hidden', !isFusion);
     els.btnInterpretFusion.classList.toggle('hidden', !isFusion);
+    if (els.yuelaoLotBlock) els.yuelaoLotBlock.classList.toggle('hidden', !isYueLao);
+    if (els.btnInterpretYueLao) els.btnInterpretYueLao.classList.toggle('hidden', !isYueLao);
+
     if (isFusion) {
       els.step3Kicker.textContent = '❧ 步驟三・帶回籤號與合參解讀';
       els.step3Heading.textContent = '選擇七王爺籤號，啟動東西方雙軌合參';
       els.btnInterpretPure.textContent = '略過籤詩，先只看牌陣';
       els.btnInterpretPure.className = 'pill';
+    } else if (isYueLao) {
+      els.step3Kicker.textContent = '❧ 步驟三・帶回月老籤號與姻緣合參';
+      els.step3Heading.textContent = '選擇霞海月老籤號 (1~100)，啟動姻緣合參';
+      els.btnInterpretPure.textContent = '略過月老籤，先只看牌陣';
+      els.btnInterpretPure.className = 'pill';
     } else {
       els.step3Kicker.textContent = '❧ 步驟二・AI 牌陣解讀';
-      els.step3Heading.textContent = '選擇解讀語氣，開始 AI 牌陣解析';
+      els.step3Heading.textContent = '選擇解讀語氣與篇幅，開始 AI 牌陣解析';
       els.btnInterpretPure.textContent = '開始 AI 牌陣解讀';
       els.btnInterpretPure.className = 'btn-primary-rect';
     }
@@ -1174,6 +1388,19 @@
     els.lotSelect.appendChild(frag);
   }
 
+  function renderYueLaoLotOptions() {
+    if (!els.yuelaoLotSelect) return;
+    els.yuelaoLotSelect.innerHTML = '<option value="">-- 請選擇月老賜予的籤號 (1~100) --</option>';
+    const frag = document.createDocumentFragment();
+    state.yuelaoLots.forEach((lot) => {
+      const opt = document.createElement('option');
+      opt.value = String(lot.number);
+      opt.textContent = `第 ${lot.number} 籤（${lot.fortune}）— ${lot.title}`;
+      frag.appendChild(opt);
+    });
+    els.yuelaoLotSelect.appendChild(frag);
+  }
+
   function renderLotPreview() {
     const isFusion = state.channelMode === 'fusion';
     els.lotSelect.value = state.lotNumber;
@@ -1195,9 +1422,38 @@
       els.lotPreviewCard.classList.add('hidden');
       els.btnClearLot.classList.add('hidden');
       els.btnInterpretFusion.disabled = true;
-      els.modeIndicator.textContent = isFusion
-        ? '請選擇第 1～60 籤以啟動合參'
-        : '目前模式：純牌陣占卜';
+      if (isFusion) {
+        els.modeIndicator.textContent = '請選擇第 1～60 籤以啟動合參';
+      } else if (state.channelMode === 'pure') {
+        els.modeIndicator.textContent = '目前模式：純牌陣占卜';
+      }
+    }
+  }
+
+  function renderYueLaoPreview() {
+    const isYueLao = state.channelMode === 'yuelao';
+    if (els.yuelaoLotSelect) els.yuelaoLotSelect.value = state.yuelaoNumber;
+    if (els.yuelaoLotNumber) els.yuelaoLotNumber.value = state.yuelaoNumber;
+    if (els.yuelaoLoveStatus) els.yuelaoLoveStatus.value = state.yuelaoLoveStatus;
+    const ylLot = isYueLao ? getSelectedYueLaoLot() : null;
+    if (els.btnInterpretYueLao) {
+      els.btnInterpretYueLao.disabled = !ylLot || state.isStreaming;
+    }
+    if (els.btnClearYueLao) {
+      els.btnClearYueLao.classList.toggle('hidden', !ylLot);
+    }
+    if (els.yuelaoPreviewCard) {
+      els.yuelaoPreviewCard.classList.toggle('hidden', !ylLot);
+    }
+    if (ylLot) {
+      els.yuelaoSlipNum.textContent = `第 ${ylLot.number} 籤`;
+      if (els.yuelaoSlipFortune) els.yuelaoSlipFortune.textContent = ylLot.fortune || '';
+      if (els.yuelaoSlipTitle) els.yuelaoSlipTitle.textContent = `典故：${ylLot.title}`;
+      els.yuelaoSlipPoem.textContent = ylLot.poem;
+      els.yuelaoSlipStatus.textContent = `感情狀態：${state.yuelaoLoveStatus}`;
+      els.modeIndicator.textContent = `霞海月老姻緣合參（第 ${ylLot.number} 籤 ${ylLot.fortune}）`;
+    } else if (isYueLao) {
+      els.modeIndicator.textContent = '請選擇第 1～100 籤以啟動霞海月老姻緣合參';
     }
   }
 
@@ -1212,19 +1468,85 @@
     renderFollowupThread();
   }
 
+  function getSuccessfulFollowupCount() {
+    return state.followups.filter((item) => !item.failed).length;
+  }
+
+  function formatFriendlyError(errMsg) {
+    const raw = String(errMsg || '');
+    if (raw.includes('503') || raw.includes('UNAVAILABLE') || raw.toLowerCase().includes('high demand')) {
+      return '目前 Gemini 伺服器暫時高負載忙碌（503），系統已自動切換備援並重試仍暫時擁擠。本題不扣除追問額度，請稍候幾秒點擊下方按鈕重新送出！';
+    }
+    if (raw.includes('429') || raw.includes('RESOURCE_EXHAUSTED')) {
+      return '目前 API 請求頻率偏高（429），請稍等 10～20 秒後再重新送出。';
+    }
+    return raw || '連線發生異常，請稍後再試。';
+  }
+
+  function renderFollowupControls() {
+    const used = getSuccessfulFollowupCount();
+    const remaining = Math.max(0, MAX_FOLLOWUPS - used);
+    if (els.followupQuotaBadge) {
+      els.followupQuotaBadge.textContent = `剩餘 ${remaining} / ${MAX_FOLLOWUPS} 題`;
+    }
+    const exhausted = remaining === 0;
+    if (els.followupFormWrap) els.followupFormWrap.classList.toggle('hidden', exhausted);
+    if (els.followupChipsRow) els.followupChipsRow.classList.toggle('hidden', exhausted);
+    if (els.followupDoneNote) els.followupDoneNote.classList.toggle('hidden', !exhausted);
+
+    if (!exhausted) {
+      if (used === 0) {
+        els.followupRow1.classList.remove('hidden');
+        els.followupRow2.classList.remove('hidden');
+        els.followupInput2.placeholder = '選填：可一次填第 2 題一起送出，或先問完第 1 題再問……';
+        if (els.followupHintText) {
+          els.followupHintText.textContent = '可一次輸入兩題連貫解析，或分次提問（第 2 題會延續第 1 題脈絡）';
+        }
+      } else {
+        els.followupRow1.classList.add('hidden');
+        els.followupRow2.classList.remove('hidden');
+        els.followupInput2.placeholder = '輸入第 2 個延伸追問（最後 1 題，會延續第 1 題脈絡）……';
+        if (els.followupHintText) {
+          els.followupHintText.textContent = '還可再追問 1 題，AI 會連同第 1 題的回覆脈絡一起分析';
+        }
+      }
+      els.btnSendFollowup.disabled = state.isStreaming;
+    }
+  }
+
   function renderFollowupThread() {
     els.followupThread.innerHTML = '';
     const frag = document.createDocumentFragment();
-    state.followups.forEach((item) => {
+    let okIndex = 0;
+    state.followups.forEach((item, idx) => {
       const box = document.createElement('div');
       box.className = 'followup-item';
+      const depthTxt = getDepthProfile(item.depth || state.readingDepth).label;
+      const labelPrefix = item.failed ? '追問未完成' : `追問 ${++okIndex}`;
       box.innerHTML = `
-        <div class="followup-q">追問（${escapeHtml(getPersonaProfile(item.tone).label)}）：${escapeHtml(item.q)}</div>
+        <div class="followup-q">${labelPrefix}（${escapeHtml(getPersonaProfile(item.tone).label)}・${escapeHtml(depthTxt)}）：${escapeHtml(item.q)}</div>
         <div class="reading-prose">${renderMarkdown(item.a || '思考中……')}</div>
       `;
+      if (item.failed) {
+        const retryRow = document.createElement('div');
+        retryRow.className = 'followup-retry-row';
+        const btnRetry = document.createElement('button');
+        btnRetry.type = 'button';
+        btnRetry.className = 'pill pill-sm';
+        btnRetry.textContent = '↻ 重新送出這題';
+        btnRetry.disabled = state.isStreaming;
+        btnRetry.addEventListener('click', () => {
+          const qText = item.q;
+          state.followups.splice(idx, 1);
+          runFollowupQueue([qText]);
+        });
+        retryRow.appendChild(btnRetry);
+        box.appendChild(retryRow);
+      }
       frag.appendChild(box);
     });
     els.followupThread.appendChild(frag);
+    renderFollowupControls();
   }
 
   function startShuffle() {
@@ -1322,10 +1644,14 @@
     renderPhase();
   }
 
-  async function runStreamInterpretation(includeLot) {
+  async function runStreamInterpretation(oracleMode) {
     if (!state.pickedCards.length) return;
-    if (includeLot && !state.lotNumber) {
+    if (oracleMode === 'fusion' && !state.lotNumber) {
       showToast('請先選擇七王爺籤號（1~60）');
+      return;
+    }
+    if (oracleMode === 'yuelao' && !hasYueLaoInput()) {
+      showToast('請先選擇霞海月老籤號（1~100）');
       return;
     }
 
@@ -1337,7 +1663,7 @@
     if (state.abortController) state.abortController.abort();
     state.abortController = new AbortController();
     state.isStreaming = true;
-    state.lastIncludeLot = includeLot;
+    state.lastOracleMode = oracleMode;
     state.interpretation = '';
     state.followups = [];
 
@@ -1347,24 +1673,32 @@
     els.followupSection.classList.add('hidden');
     els.streamIndicator.classList.remove('hidden');
     els.btnInterpretFusion.disabled = true;
+    if (els.btnInterpretYueLao) els.btnInterpretYueLao.disabled = true;
     els.btnInterpretPure.disabled = true;
 
-    const lot = includeLot
-      ? state.lots.find((l) => String(l.number) === String(state.lotNumber))
-      : null;
+    const lot =
+      oracleMode === 'fusion'
+        ? state.lots.find((l) => String(l.number) === String(state.lotNumber))
+        : null;
+    const ylLot = oracleMode === 'yuelao' ? getSelectedYueLaoLot() : null;
     const toneName = getPersonaProfile(state.personaTone).label;
+    const depthName = getDepthProfile(state.readingDepth).label;
 
-    els.resultModeBadge.textContent = lot
-      ? `❧ 東西方合參・第 ${lot.number} 籤（${lot.ganzhi}）・${toneName}`
-      : `❧ 純${state.systemName === 'Tarot' ? '塔羅' : '雷諾曼'}解讀・${toneName}`;
-    els.resultTitle.textContent = lot
-      ? `牌陣 × 七王爺第 ${lot.number} 籤合參解讀`
-      : `${state.category}・${state.timeframe} 解讀結果`;
+    if (lot) {
+      els.resultModeBadge.textContent = `❧ 東西方合參・第 ${lot.number} 籤（${lot.ganzhi}）・${toneName}・${depthName}`;
+      els.resultTitle.textContent = `牌陣 × 七王爺第 ${lot.number} 籤合參解讀`;
+    } else if (ylLot) {
+      els.resultModeBadge.textContent = `❧ 霞海月老姻緣合參・第 ${ylLot.number} 籤（${ylLot.fortune}）・${toneName}・${depthName}`;
+      els.resultTitle.textContent = `牌陣 × 霞海月老第 ${ylLot.number} 籤合參解讀`;
+    } else {
+      els.resultModeBadge.textContent = `❧ 純${state.systemName === 'Tarot' ? '塔羅' : '雷諾曼'}解讀・${toneName}・${depthName}`;
+      els.resultTitle.textContent = `${state.category}・${state.timeframe} 解讀結果`;
+    }
 
     els.resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     try {
-      const prompt = buildReadingPromptLocal(includeLot);
+      const prompt = buildReadingPromptLocal(oracleMode);
       await streamGeminiDirect(prompt, (chunk) => {
         state.interpretation += chunk;
         els.resultMarkdown.innerHTML = renderMarkdown(state.interpretation);
@@ -1375,7 +1709,7 @@
       addCurrentToJournal(true);
     } catch (err) {
       if (err.name !== 'AbortError') {
-        els.resultError.textContent = err.message || '連線錯誤，請檢查 API Key 或網路狀態。';
+        els.resultError.textContent = formatFriendlyError(err.message);
         els.resultError.classList.remove('hidden');
       }
     } finally {
@@ -1383,42 +1717,86 @@
       els.streamIndicator.classList.add('hidden');
       els.btnInterpretPure.disabled = false;
       els.btnInterpretFusion.disabled = !state.lotNumber;
+      if (els.btnInterpretYueLao) els.btnInterpretYueLao.disabled = !hasYueLaoInput();
     }
   }
 
-  async function runFollowup(questionText) {
-    const q = (questionText || '').trim();
-    if (!q || !state.interpretation || state.isStreaming) return;
+  async function runFollowupQueue(questions) {
+    state.followups = state.followups.filter((item) => !item.failed);
+    const remaining = Math.max(0, MAX_FOLLOWUPS - getSuccessfulFollowupCount());
+    const cleaned = (questions || [])
+      .map((s) => String(s || '').trim())
+      .filter(Boolean)
+      .slice(0, remaining);
+
+    if (!cleaned.length || !state.interpretation || state.isStreaming) {
+      if (remaining === 0) showToast('本次牌陣的 2 次追問已使用完畢');
+      return;
+    }
 
     if (state.abortController) state.abortController.abort();
     state.abortController = new AbortController();
     state.isStreaming = true;
     els.btnSendFollowup.disabled = true;
     els.streamIndicator.classList.remove('hidden');
-
-    const entry = { q, a: '', tone: state.personaTone };
-    state.followups.push(entry);
-    els.followupInput.value = '';
-    renderFollowupThread();
+    els.followupInput1.value = '';
+    els.followupInput2.value = '';
 
     try {
-      const basePrompt = buildReadingPromptLocal(state.lastIncludeLot);
-      const followupPrompt = buildFollowupPromptLocal(basePrompt, state.interpretation, q);
-      await streamGeminiDirect(followupPrompt, (chunk) => {
-        entry.a += chunk;
+      const basePrompt = buildReadingPromptLocal(state.lastOracleMode);
+      for (const q of cleaned) {
+        const previousHistory = state.followups
+          .filter((item) => !item.failed && item.q && item.a)
+          .map((item) => ({ q: item.q, a: item.a }));
+
+        const entry = { q, a: '', tone: state.personaTone, depth: state.readingDepth, failed: false };
+        state.followups.push(entry);
         renderFollowupThread();
-      });
-      saveSession();
-    } catch (err) {
-      if (err.name !== 'AbortError') {
-        entry.a = `> 追問失敗：${err.message}`;
-        renderFollowupThread();
+
+        const followupPrompt = buildFollowupPromptLocal(
+          basePrompt,
+          state.interpretation,
+          q,
+          previousHistory
+        );
+        try {
+          await streamGeminiDirect(followupPrompt, (chunk) => {
+            entry.a += chunk;
+            renderFollowupThread();
+          });
+          saveSession();
+        } catch (err) {
+          if (err.name === 'AbortError') break;
+          entry.failed = true;
+          entry.a = `> ${formatFriendlyError(err.message)}`;
+          renderFollowupThread();
+          break;
+        }
       }
     } finally {
       state.isStreaming = false;
-      els.btnSendFollowup.disabled = false;
       els.streamIndicator.classList.add('hidden');
+      renderFollowupThread();
     }
+  }
+
+  function submitFollowupInputs() {
+    const used = getSuccessfulFollowupCount();
+    const qs = [];
+    if (used === 0) {
+      const q1 = els.followupInput1.value.trim();
+      const q2 = els.followupInput2.value.trim();
+      if (q1) qs.push(q1);
+      if (q2) qs.push(q2);
+    } else if (used === 1) {
+      const q2 = els.followupInput2.value.trim();
+      if (q2) qs.push(q2);
+    }
+    if (!qs.length) {
+      showToast('請先輸入想追問的問題');
+      return;
+    }
+    runFollowupQueue(qs);
   }
 
   function refineCurrentQuestion() {
@@ -1497,9 +1875,13 @@
   function bindEvents() {
     els.channelSelector.querySelectorAll('.channel-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const nextMode = btn.dataset.channel === 'pure' ? 'pure' : 'fusion';
+        const raw = btn.dataset.channel;
+        const nextMode = ['pure', 'fusion', 'yuelao'].includes(raw) ? raw : 'pure';
         if (nextMode === state.channelMode) return;
         state.channelMode = nextMode;
+        if (nextMode === 'yuelao' && state.category === '現職卡關' && !state.question.trim()) {
+          state.category = '感情關係';
+        }
         saveSession();
         renderChannelNav();
         if (state.view === 'ritual') {
@@ -1560,16 +1942,33 @@
       saveSession();
     };
 
-    els.personaSelector.querySelectorAll('.persona-card').forEach((btn) => {
-      btn.addEventListener('click', () => setPersona(btn.dataset.persona));
-    });
-
-    els.inlinePersonaSelector.querySelectorAll('.pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setPersona(btn.dataset.persona);
-        showToast(`已切換為「${getPersonaProfile(btn.dataset.persona).label}」`);
+    if (els.inlinePersonaSelector) {
+      els.inlinePersonaSelector.querySelectorAll('[data-persona]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setPersona(btn.dataset.persona);
+          showToast(`已切換為「${getPersonaProfile(btn.dataset.persona).label}」`);
+        });
       });
-    });
+    }
+
+    const setDepth = (depth) => {
+      state.readingDepth = depth === 'brief' ? 'brief' : 'detailed';
+      syncPersonaSelectors();
+      if (state.view === 'ritual') {
+        renderSummaryStrip();
+        if (els.promptDrawer.open) refreshPromptPreview();
+      }
+      saveSession();
+    };
+
+    if (els.inlineDepthSelector) {
+      els.inlineDepthSelector.querySelectorAll('[data-depth]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setDepth(btn.dataset.depth);
+          showToast(`已切換為「${getDepthProfile(state.readingDepth).label}」，點解讀即可重新生成`);
+        });
+      });
+    }
 
     els.btnRefineQuestion.addEventListener('click', refineCurrentQuestion);
     els.btnQuestionHelp.addEventListener('click', () => {
@@ -1648,6 +2047,7 @@
       state.category = '現職卡關';
       state.timeframe = '1 個月內';
       state.personaTone = 'gentle';
+      state.readingDepth = 'detailed';
       state.targetCount = 3;
       state.spreadLayout = 'linear';
       state.significatorMode = 'auto';
@@ -1709,18 +2109,6 @@
       renderSpreadCards();
     });
 
-    els.btnCopyQuestion.addEventListener('click', async () => {
-      const q =
-        state.question.trim() ||
-        `【${state.category}・${state.timeframe}】請七王爺指點迷津`;
-      try {
-        await navigator.clipboard.writeText(q);
-        showToast('已複製問題，前往官網向七王爺稟報時可直接參考');
-      } catch (_) {
-        showToast('請手動複製問題文字');
-      }
-    });
-
     els.lotSelect.addEventListener('change', (e) => {
       state.lotNumber = e.target.value;
       saveSession();
@@ -1747,13 +2135,61 @@
       if (els.promptDrawer.open) refreshPromptPreview();
     });
 
-    els.btnInterpretFusion.addEventListener('click', () => runStreamInterpretation(true));
-    els.btnInterpretPure.addEventListener('click', () => runStreamInterpretation(false));
+    if (els.yuelaoLotSelect) {
+      els.yuelaoLotSelect.addEventListener('change', (e) => {
+        state.yuelaoNumber = e.target.value;
+        saveSession();
+        renderYueLaoPreview();
+        if (els.promptDrawer.open) refreshPromptPreview();
+      });
+    }
+    if (els.yuelaoLotNumber) {
+      els.yuelaoLotNumber.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        if (Number.isInteger(val) && val >= 1 && val <= 100) {
+          state.yuelaoNumber = String(val);
+        } else if (!e.target.value) {
+          state.yuelaoNumber = '';
+        }
+        saveSession();
+        renderYueLaoPreview();
+        if (els.promptDrawer.open) refreshPromptPreview();
+      });
+    }
+    if (els.yuelaoLoveStatus) {
+      els.yuelaoLoveStatus.addEventListener('change', (e) => {
+        state.yuelaoLoveStatus = e.target.value;
+        saveSession();
+        renderYueLaoPreview();
+        if (els.promptDrawer.open) refreshPromptPreview();
+      });
+    }
+    if (els.btnClearYueLao) {
+      els.btnClearYueLao.addEventListener('click', () => {
+        state.yuelaoNumber = '';
+        state.yuelaoPoem = '';
+        saveSession();
+        renderYueLaoPreview();
+        if (els.promptDrawer.open) refreshPromptPreview();
+      });
+    }
+
+    els.btnInterpretFusion.addEventListener('click', () => runStreamInterpretation('fusion'));
+    if (els.btnInterpretYueLao) {
+      els.btnInterpretYueLao.addEventListener('click', () => runStreamInterpretation('yuelao'));
+    }
+    els.btnInterpretPure.addEventListener('click', () => runStreamInterpretation('none'));
+
+    function getActiveOracleModeForPreview() {
+      if (state.channelMode === 'fusion' && state.lotNumber) return 'fusion';
+      if (state.channelMode === 'yuelao' && hasYueLaoInput()) return 'yuelao';
+      return 'none';
+    }
 
     function refreshPromptPreview() {
       if (!state.pickedCards.length) return null;
-      const includeLot = state.channelMode === 'fusion' && Boolean(state.lotNumber);
-      const prompt = buildReadingPromptLocal(includeLot);
+      const oracleMode = getActiveOracleModeForPreview();
+      const prompt = buildReadingPromptLocal(oracleMode);
       els.promptPreviewCode.textContent = prompt;
       return prompt;
     }
@@ -1765,11 +2201,14 @@
     els.btnCopyPrompt.addEventListener('click', async () => {
       const prompt = refreshPromptPreview();
       if (!prompt) return;
+      const mode = getActiveOracleModeForPreview();
       try {
         await navigator.clipboard.writeText(prompt);
         showToast(
-          state.lotNumber
+          mode === 'fusion'
             ? `已複製「${getPersonaProfile(state.personaTone).label} × 第 ${state.lotNumber} 籤」合參 Prompt`
+            : mode === 'yuelao'
+            ? `已複製「${getPersonaProfile(state.personaTone).label} × 霞海月老」姻緣合參 Prompt`
             : `已複製「${getPersonaProfile(state.personaTone).label}」完整 Prompt`
         );
       } catch (_) {
@@ -1789,14 +2228,31 @@
     });
 
     document.querySelectorAll('.followup-chip').forEach((btn) => {
-      btn.addEventListener('click', () => runFollowup(btn.dataset.q || ''));
+      btn.addEventListener('click', () => {
+        const q = (btn.dataset.q || '').trim();
+        if (!q || state.isStreaming) return;
+        const used = getSuccessfulFollowupCount();
+        if (used >= MAX_FOLLOWUPS) {
+          showToast('本次牌陣的 2 次追問已使用完畢');
+          return;
+        }
+        if (used === 0 && els.followupInput1.value.trim() && !els.followupInput2.value.trim()) {
+          els.followupInput2.value = q;
+          els.followupInput2.focus();
+          showToast('已幫你填入「追問 2」，按「送出追問」即可一次解答兩題！');
+          return;
+        }
+        runFollowupQueue([q]);
+      });
     });
-    els.btnSendFollowup.addEventListener('click', () => runFollowup(els.followupInput.value));
-    els.followupInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        runFollowup(els.followupInput.value);
-      }
+    els.btnSendFollowup.addEventListener('click', submitFollowupInputs);
+    [els.followupInput1, els.followupInput2].forEach((inp) => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitFollowupInputs();
+        }
+      });
     });
 
     els.btnOpenJournal.addEventListener('click', () => {
@@ -1823,6 +2279,7 @@
       state.category = '現職卡關';
       state.timeframe = '1 個月內';
       state.personaTone = 'gentle';
+      state.readingDepth = 'detailed';
       state.significatorMode = 'auto';
       state.autoSignificatorId = '';
       state.phase = 'idle';
@@ -1831,6 +2288,10 @@
       state.pickedCards = [];
       state.flippedSlots = [];
       state.lotNumber = '';
+      state.yuelaoNumber = '';
+      state.yuelaoLoveStatus = '單身求良緣';
+      state.yuelaoPoem = '';
+      state.lastOracleMode = 'none';
       state.interpretation = '';
       state.followups = [];
       els.restoredBanner.classList.add('hidden');
@@ -1881,18 +2342,22 @@
     updateJournalBadge();
     els.templeOfficialLink.href = TEMPLE_URL;
     els.templeLotsListLink.href = LOTS_LIST_URL;
+    if (els.yuelaoOfficialLink) els.yuelaoOfficialLink.href = YUELAO_URL;
+    if (els.yuelaoLotsListLink) els.yuelaoLotsListLink.href = YUELAO_LOTS_LIST_URL;
 
     try {
-      const [tarotRes, lenRes, lotsRes, manifestRes] = await Promise.all([
+      const [tarotRes, lenRes, lotsRes, yuelaoRes, manifestRes] = await Promise.all([
         fetch('./data/tarot.json'),
         fetch('./data/lenormand.json'),
         fetch('./data/sixty_lots.json'),
+        fetch('./data/yuelao_lots.json'),
         fetch('./data/card_art_manifest.json').catch(() => null),
       ]);
 
       state.decks.tarot = await tarotRes.json();
       state.decks.lenormand = await lenRes.json();
       state.lots = await lotsRes.json();
+      state.yuelaoLots = await yuelaoRes.json();
 
       if (manifestRes && manifestRes.ok) {
         const list = await manifestRes.json();
@@ -1900,6 +2365,7 @@
       }
 
       renderLotOptions();
+      renderYueLaoLotOptions();
       updateApiStatusUI();
 
       const restored = restoreSession();
