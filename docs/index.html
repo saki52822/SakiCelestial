@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花語神諭合參｜塔羅・雷諾曼 × 七王爺靈籤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wallpaper-bg" aria-hidden="true"></div>
+
+  <!-- Minimal Art Nouveau Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <span class="brand-seal">籤</span>
+        <div>
+          <h1 class="brand-title">東西方神諭合參</h1>
+          <p class="brand-sub">塔羅・雷諾曼牌陣 × 東港鎮海宮七王爺靈籤</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnOpenJournal" class="pill pill-sm" title="查看過去的占卜與求籤紀錄">
+          占卜日記 <span id="journalCountBadge" class="count-dot">0</span>
+        </button>
+        <button type="button" id="btnApiSettings" class="pill pill-sm" title="設定 Gemini API Key">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusLabel">API 設定</span>
+        </button>
+        <button type="button" id="btnResetAll" class="pill pill-sm">重新開始</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Restored Session Notice -->
+    <div id="restoredBanner" class="notice-bar hidden">
+      <span>已自動還原稍早暫存的問題與牌陣，您可以直接繼續前往七王爺官網求籤或啟動解讀。</span>
+      <button type="button" id="btnDismissBanner" class="text-link">關閉</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: ORIGINAL TWO-ZONE RITUAL SETUP                    -->
+    <!-- ========================================================= -->
+    <section id="setupView" class="mucha-frame-shell">
+      <!-- Sage Green Botanical Vine Corner Ornaments -->
+      <svg class="vine-corner tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
+        <path d="M12 52 C14 30 28 16 52 12" stroke="#879881" stroke-width="1.1"/>
+        <path d="M22 22 C16 14 24 8 30 14 C26 20 24 22 22 22 Z" fill="#879881" fill-opacity="0.32" stroke="#879881" stroke-width="0.9"/>
+        <path d="M16 34 C8 30 10 22 18 26 C18 31 17 33 16 34 Z" fill="#879881" fill-opacity="0.28" stroke="#879881" stroke-width="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#B48385" fill-opacity="0.45"/>
+      </svg>
+      <svg class="vine-corner tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
+        <path d="M12 52 C14 30 28 16 52 12" stroke="#879881" stroke-width="1.1"/>
+        <path d="M22 22 C16 14 24 8 30 14 C26 20 24 22 22 22 Z" fill="#879881" fill-opacity="0.32" stroke="#879881" stroke-width="0.9"/>
+        <path d="M16 34 C8 30 10 22 18 26 C18 31 17 33 16 34 Z" fill="#879881" fill-opacity="0.28" stroke="#879881" stroke-width="0.9"/>
+        <circle cx="14" cy="14" r="3" fill="#B48385" fill-opacity="0.45"/>
+      </svg>
+      <svg class="vine-corner bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
+        <path d="M12 52 C14 30 28 16 52 12" stroke="#879881" stroke-width="1.1"/>
+        <path d="M22 22 C16 14 24 8 30 14 C26 20 24 22 22 22 Z" fill="#879881" fill-opacity="0.32" stroke="#879881" stroke-width="0.9"/>
+        <circle cx="14" cy="14" r="2.6" fill="#B48385" fill-opacity="0.4"/>
+      </svg>
+      <svg class="vine-corner br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
+        <path d="M12 52 C14 30 28 16 52 12" stroke="#879881" stroke-width="1.1"/>
+        <path d="M22 22 C16 14 24 8 30 14 C26 20 24 22 22 22 Z" fill="#879881" fill-opacity="0.32" stroke="#879881" stroke-width="0.9"/>
+        <circle cx="14" cy="14" r="2.6" fill="#B48385" fill-opacity="0.4"/>
+      </svg>
+
+      <div class="form-canvas">
+        <!-- Intro Banner (Unique East-West Identity) -->
+        <div class="ritual-intro-banner">
+          <div class="intro-step-chips">
+            <span>① 站內洗牌抽牌</span>
+            <span class="sep">·</span>
+            <span>② 親赴東港鎮海宮求籤（選填）</span>
+            <span class="sep">·</span>
+            <span>③ 自選語氣 AI 合參解讀</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Balanced Configuration -->
+        <div class="setup-two-col">
+          <!-- Left Column: Deck, Spread, Significator -->
+          <div class="setup-col-card">
+            <div class="field-block">
+              <div class="field-label-row">
+                <span class="field-label">占卜牌組</span>
+                <label class="inline-check" id="reversalToggleRow">
+                  <input type="checkbox" id="allowReversalToggle" checked />
+                  <span>啟用正逆位</span>
+                </label>
+              </div>
+              <div class="pill-group" id="systemSelector">
+                <button type="button" class="pill active" data-system="Tarot">塔羅牌（78 張）</button>
+                <button type="button" class="pill" data-system="Lenormand">雷諾曼（36 張）</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">牌陣張數</span>
+              <div class="pill-group" id="spreadSelector">
+                <button type="button" class="pill" data-count="1" data-layout="linear">1 張</button>
+                <button type="button" class="pill active" data-count="3" data-layout="linear">3 張</button>
+                <button type="button" class="pill" data-count="5" data-layout="linear">5 張</button>
+                <button type="button" class="pill" data-count="7" data-layout="linear">7 張</button>
+                <button type="button" class="pill" data-count="9" data-layout="box_of_9">9 宮格</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">指示牌（核心定錨）</span>
+              <div class="pill-group" id="significatorModeSelector">
+                <button type="button" class="pill active" data-sig-mode="none">不使用</button>
+                <button type="button" class="pill" data-sig-mode="custom">自選一張</button>
+              </div>
+              <div id="significatorPickerWrap" class="sig-picker hidden">
+                <select id="significatorSelect" class="elegant-select"></select>
+                <p id="significatorMeaning" class="sig-meaning"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Topic & Timeframe -->
+          <div class="setup-col-card">
+            <div class="field-block">
+              <span class="field-label">占卜主題</span>
+              <div class="pill-group" id="categorySelector">
+                <button type="button" class="pill" data-category="感情">感情</button>
+                <button type="button" class="pill" data-category="復合">復合</button>
+                <button type="button" class="pill active" data-category="工作">工作</button>
+                <button type="button" class="pill" data-category="求職">求職</button>
+                <button type="button" class="pill" data-category="離職">離職</button>
+                <button type="button" class="pill" data-category="轉職">轉職</button>
+                <button type="button" class="pill" data-category="收入">收入</button>
+                <button type="button" class="pill" data-category="人際關係">人際關係</button>
+                <button type="button" class="pill" data-category="學業">學業</button>
+                <button type="button" class="pill" data-category="考試">考試</button>
+                <button type="button" class="pill" data-category="運勢">運勢</button>
+                <button type="button" class="pill" data-category="其他">其他</button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <span class="field-label">觀察期間</span>
+              <div class="pill-group" id="timeframeSelector">
+                <button type="button" class="pill" data-timeframe="接下來一週">接下來一週</button>
+                <button type="button" class="pill" data-timeframe="接下來兩週">接下來兩週</button>
+                <button type="button" class="pill active" data-timeframe="接下來一個月">接下來一個月</button>
+                <button type="button" class="pill" data-timeframe="接下來三個月">接下來三個月</button>
+                <button type="button" class="pill" data-timeframe="不限期間">不限期間</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Persona Tone Selector (Original Signature Feature) -->
+        <div class="field-block">
+          <div class="field-label-row">
+            <span class="field-label">AI 解讀師角色語氣（抽牌後也可隨時切換重解）</span>
+          </div>
+          <div class="persona-grid" id="personaSelector">
+            <button type="button" class="persona-card active" data-persona="gentle">
+              <span class="persona-name">溫柔療癒占卜師</span>
+              <span class="persona-desc">柔和同理、安撫焦慮，溫暖陪你找到前進的力量</span>
+            </button>
+            <button type="button" class="persona-card" data-persona="humorous">
+              <span class="persona-name">直白幽默解籤人</span>
+              <span class="persona-desc">像親切懂事的廟口前輩，白話好懂又帶點機智幽默</span>
+            </button>
+            <button type="button" class="persona-card" data-persona="sharp">
+              <span class="persona-name">毒舌直白清醒派</span>
+              <span class="persona-desc">不灌心靈雞湯，一針見血點破盲點與最狠破局解法</span>
+            </button>
+            <button type="button" class="persona-card" data-persona="strategic">
+              <span class="persona-name">冷靜策略顧問</span>
+              <span class="persona-desc">客觀拆解風險、時間窗口與優先順序執行清單</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Input + Smart Question Refiner -->
+        <div class="field-block">
+          <div class="field-label-row">
+            <label for="questionInput" class="field-label">問事與現況（可補充一兩句背景，AI 解讀更準確）</label>
+            <div class="question-tools">
+              <button type="button" id="btnRefineQuestion" class="pill pill-sm refine-btn" title="把簡短問題自動補全成更好解讀的問句">✨ 幫我細化問題</button>
+              <button type="button" id="btnQuestionHelp" class="help-circle" aria-label="提問小提示" title="提問小提示">?</button>
+            </div>
+          </div>
+
+          <div id="questionHelpBox" class="help-popover hidden">
+            <p class="help-title">怎麼問，AI 解牌與合參會更準？</p>
+            <ul>
+              <li>除了問「什麼時候／會不會」，多補一句<strong>目前現況</strong>（例如：已投履歷、剛面試完、正在猶豫離職），解讀會更貼合現實。</li>
+              <li>若只有短短一句（像「我什麼時候有工作」），可按右上角「<strong>✨ 幫我細化問題</strong>」一鍵補齊提問角度。</li>
+            </ul>
+            <div class="quick-examples">
+              <span>點選套用範例：</span>
+              <button type="button" class="example-link" data-example="目前正在求職中，接下來一個月找到合適工作的機會與關鍵突破點是什麼？">求職突破</button>
+              <button type="button" class="example-link" data-example="我正在猶豫是否要轉職，現階段適合直接行動還是先累積籌碼？">轉職評估</button>
+              <button type="button" class="example-link" data-example="我與對方目前的關係盲點與接下來的互動方向建議是什麼？">感情走向</button>
+            </div>
+          </div>
+
+          <textarea
+            id="questionInput"
+            class="question-box"
+            rows="4"
+            maxlength="200"
+            placeholder="靜下心來，寫下此刻最想請示的問題與簡短現況……"
+          ></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 200</div>
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div class="form-footer-actions">
+          <button type="button" id="btnBeginRitual" class="btn-primary-rect">開始抽牌</button>
+          <button type="button" id="btnClearForm" class="pill">重設欄位</button>
+          <button type="button" id="btnResumeRitual" class="pill hidden">回到已抽牌陣 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: RITUAL BOARD + SEVEN KINGS FUSION + AI READING     -->
+    <!-- ========================================================= -->
+    <section id="ritualView" class="ritual-flow hidden">
+      <!-- Context Summary Bar -->
+      <div class="summary-strip">
+        <div class="summary-meta">
+          <div class="summary-tags" id="summaryTags"></div>
+          <p class="summary-question" id="summaryQuestion"></p>
+        </div>
+        <button type="button" id="btnBackToForm" class="pill pill-sm">← 返回修改設定</button>
+      </div>
+
+      <!-- Interactive Shuffle / Cut / Pick / Flip Stage -->
+      <div class="paper-card">
+        <div class="card-head">
+          <div>
+            <span class="kicker">❧ 步驟一・洗牌與抽牌儀式</span>
+            <h2 class="section-heading" id="ritualStatusText">請點擊牌疊開始洗牌</h2>
+          </div>
+          <div class="head-controls">
+            <button type="button" id="btnStartShuffle" class="btn-primary-rect btn-sm">開始洗牌</button>
+            <button type="button" id="btnQuickDraw" class="pill pill-sm">快速抽牌</button>
+          </div>
+        </div>
+
+        <!-- Significator Display if Selected -->
+        <div id="activeSignificatorBanner" class="sig-banner hidden">
+          <span class="sig-tag">指示牌</span>
+          <strong id="activeSigName"></strong>
+          <span id="activeSigDesc" class="sig-desc"></span>
+        </div>
+
+        <!-- Phase: IDLE -->
+        <div id="phaseIdle" class="stage-box">
+          <div class="deck-stack" id="idleDeckStack" role="button" tabindex="0" aria-label="點擊開始洗牌">
+            <div class="deck-layer l3 mucha-back-surface"></div>
+            <div class="deck-layer l2 mucha-back-surface"></div>
+            <div class="deck-layer l1 mucha-back-surface">
+              <span class="deck-ribbon-label" id="idleDeckLabel">78 張塔羅牌</span>
+            </div>
+          </div>
+          <p class="stage-note">在心中默念您的問題，點擊牌疊開始洗牌、切牌並親選牌陣。</p>
+        </div>
+
+        <!-- Phase: SHUFFLING -->
+        <div id="phaseShuffling" class="stage-box hidden">
+          <div class="shuffle-stage" aria-hidden="true">
+            <div class="shuffle-slip s1 mucha-back-surface"></div>
+            <div class="shuffle-slip s2 mucha-back-surface"></div>
+            <div class="shuffle-slip s3 mucha-back-surface"></div>
+            <div class="shuffle-slip s4 mucha-back-surface"></div>
+            <div class="shuffle-slip s5 mucha-back-surface"></div>
+          </div>
+          <p class="stage-note">正在為您輕柔洗牌中……請靜心專注於眼前的提問</p>
+        </div>
+
+        <!-- Phase: CUTTING -->
+        <div id="phaseCutting" class="stage-box hidden">
+          <p class="stage-note">請憑直覺選擇其中一疊切牌，或拖動下方滑桿指定切牌點：</p>
+          <div class="cut-choices">
+            <button type="button" class="cut-card-btn" data-cut-ratio="0.33">
+              <div class="mini-deck mucha-back-surface"></div>
+              <strong>前段切牌</strong>
+              <span id="cutLabel1">第 26 張</span>
+            </button>
+            <button type="button" class="cut-card-btn featured" data-cut-ratio="0.5">
+              <div class="mini-deck mucha-back-surface"></div>
+              <strong>中段切牌</strong>
+              <span id="cutLabel2">第 39 張</span>
+            </button>
+            <button type="button" class="cut-card-btn" data-cut-ratio="0.68">
+              <div class="mini-deck mucha-back-surface"></div>
+              <strong>後段切牌</strong>
+              <span id="cutLabel3">第 53 張</span>
+            </button>
+          </div>
+          <div class="slider-cut-row">
+            <label for="customCutRange">自訂切牌位置：第 <strong id="customCutVal">39</strong> 張</label>
+            <input type="range" id="customCutRange" min="1" max="77" value="39" />
+            <button type="button" id="btnApplyCustomCut" class="pill pill-sm">以此處切牌</button>
+          </div>
+        </div>
+
+        <!-- Phase: PICKING -->
+        <div id="phasePicking" class="stage-box hidden">
+          <div class="pick-bar">
+            <span id="pickCounterText">請依序點選 3 張牌（已選 0 / 3）</span>
+            <span class="meta-chip" id="cutMetaBadge">切牌點：第 39 張</span>
+          </div>
+          <div class="fan-board" id="fanGrid" role="group" aria-label="攤牌選牌區"></div>
+        </div>
+
+        <!-- Phase: DONE -->
+        <div id="phaseDone" class="stage-box hidden">
+          <div class="done-bar">
+            <div class="done-meta-group">
+              <span class="meta-chip" id="doneSummaryPill">3 張牌陣</span>
+              <span class="meta-chip" id="doneCutPill">切牌點：第 39 張</span>
+            </div>
+            <div class="done-btn-group">
+              <button type="button" id="btnRevealAll" class="btn-primary-rect btn-sm">翻開全部牌面</button>
+              <button type="button" id="btnReshuffle" class="pill pill-sm">重新洗牌</button>
+            </div>
+          </div>
+          <div class="spread-grid" id="spreadDisplay"></div>
+        </div>
+      </div>
+
+      <!-- Step 2: Seven Kings Official Website Guide -->
+      <div id="step2Panel" class="paper-card temple-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker temple-kicker">❧ 步驟二・東港鎮海宮求籤（選填）</span>
+            <h2 class="section-heading">親赴官網向七王爺求取靈籤，進行東西方合參</h2>
+          </div>
+          <span class="saved-badge">✓ 牌陣已自動暫存，安心切換分頁</span>
+        </div>
+
+        <div class="temple-layout">
+          <div class="temple-desc">
+            <p>由您親自前往東港鎮海宮官網向七王爺稟報並擲得聖筊，再帶回籤號至下方與牌陣交叉解讀：</p>
+            <ol class="temple-olist">
+              <li>心中默念<strong>姓名、生辰、住址</strong>與剛才寫下的問題（一事一籤）。</li>
+              <li>點擊官網線上求籤籤筒，擲筊確認<strong>聖筊</strong>後記下籤號（第 1～60 籤）。</li>
+              <li>回到本頁面於步驟三選擇籤號，即可啟動雙軌合參解讀。</li>
+            </ol>
+          </div>
+          <div class="temple-cta-col">
+            <a
+              id="templeOfficialLink"
+              href="https://www.8327777.org.tw/index.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-temple-rect"
+            >
+              前往東港鎮海宮官網求籤 ↗
+            </a>
+            <button type="button" id="btnCopyQuestion" class="pill full-w">複製我的問題</button>
+            <a
+              id="templeLotsListLink"
+              href="https://www.8327777.org.tw/?act=menuinfo&ml_id=20260202001&cmd=list"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="subtle-ext-link"
+            >
+              查看六十甲子籤詩總覽 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Select Lot, Switch Tone & Interpret -->
+      <div id="step3Panel" class="paper-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker">❧ 步驟三・選擇籤號與解讀語氣</span>
+            <h2 class="section-heading">帶回七王爺籤號，或直接進行純牌陣解讀</h2>
+          </div>
+          <span class="mode-text" id="modeIndicator">目前模式：純牌陣解讀</span>
+        </div>
+
+        <!-- Inline Quick Tone Switcher (No need to redraw cards!) -->
+        <div class="inline-tone-bar">
+          <span class="tone-bar-label">解讀語氣：</span>
+          <div class="pill-group" id="inlinePersonaSelector">
+            <button type="button" class="pill pill-sm active" data-persona="gentle">溫柔療癒占卜師</button>
+            <button type="button" class="pill pill-sm" data-persona="humorous">直白幽默解籤人</button>
+            <button type="button" class="pill pill-sm" data-persona="sharp">毒舌直白清醒派</button>
+            <button type="button" class="pill pill-sm" data-persona="strategic">冷靜策略顧問</button>
+          </div>
+        </div>
+
+        <div class="lot-input-row">
+          <div class="lot-num-col">
+            <label for="lotNumberQuick" class="field-label">輸入籤號 (1~60)</label>
+            <input type="number" id="lotNumberQuick" class="elegant-input" min="1" max="60" placeholder="例：18" />
+          </div>
+          <div class="lot-sel-col">
+            <label for="lotSelect" class="field-label">或選擇六十甲子籤（未選則為純牌陣解讀）</label>
+            <select id="lotSelect" class="elegant-select">
+              <option value="">-- 不搭配籤詩（只看牌陣解讀） --</option>
+            </select>
+          </div>
+          <button type="button" id="btnClearLot" class="pill pill-sm hidden">清除籤號</button>
+        </div>
+
+        <!-- Traditional Temple Slip Preview -->
+        <div id="lotPreviewCard" class="lot-slip hidden">
+          <div class="lot-slip-top">
+            <div class="lot-slip-left">
+              <span class="lot-seal">七王爺靈籤</span>
+              <strong id="lotSlipNum" class="lot-slip-num">第 1 籤【甲子】</strong>
+              <span id="lotSlipAttr" class="lot-slip-attr"></span>
+            </div>
+            <span id="lotSlipTitle" class="lot-slip-title"></span>
+          </div>
+          <blockquote id="lotSlipPoem" class="lot-slip-poem"></blockquote>
+          <p id="lotSlipMeaning" class="lot-slip-meaning"></p>
+        </div>
+
+        <!-- Interpret Action Buttons -->
+        <div class="interpret-row">
+          <button type="button" id="btnInterpretFusion" class="btn-temple-rect" disabled>
+            加入七王爺籤詩合參解讀
+          </button>
+          <button type="button" id="btnInterpretPure" class="btn-primary-rect">
+            只看牌陣解讀
+          </button>
+          <button type="button" id="btnCopyPrompt" class="pill">
+            一鍵複製完整 Prompt
+          </button>
+        </div>
+
+        <details id="promptDrawer" class="prompt-drawer">
+          <summary>檢視目前組裝給 AI 的完整 Prompt</summary>
+          <pre id="promptPreviewCode" class="prompt-pre">展開或點選「一鍵複製完整 Prompt」將顯示完整內容……</pre>
+        </details>
+      </div>
+
+      <!-- Step 4: Streaming AI Reading Result + Follow-up Q&A -->
+      <div id="resultPanel" class="paper-card result-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker" id="resultModeBadge">❧ 神諭解讀</span>
+            <h2 class="section-heading" id="resultTitle">解讀結果</h2>
+          </div>
+          <div class="head-controls">
+            <span id="streamIndicator" class="stream-note hidden">
+              <span class="spinner"></span> 正在為您撰寫解讀……
+            </span>
+            <button type="button" id="btnSaveToJournal" class="pill pill-sm">收入占卜日記</button>
+            <button type="button" id="btnCopyResult" class="pill pill-sm">複製全文</button>
+          </div>
+        </div>
+        <div id="resultError" class="error-banner hidden"></div>
+        <article id="resultMarkdown" class="reading-prose"></article>
+
+        <!-- Follow-up Conversation Box (Same Cards + Same Lot) -->
+        <div id="followupSection" class="followup-box hidden">
+          <div class="followup-head">
+            <span class="field-label">延伸追問（針對同一副牌陣與籤詩繼續發問，免重抽牌）</span>
+          </div>
+          <div class="followup-chips">
+            <button type="button" class="example-link followup-chip" data-q="我這週最該優先採取的具體第一步是什麼？">這週最優先的一步？</button>
+            <button type="button" class="example-link followup-chip" data-q="這組牌與籤詩裡，有沒有我還沒意識到的盲點或貴人線索？">有沒有忽略的盲點或貴人？</button>
+            <button type="button" class="example-link followup-chip" data-q="如果我想讓結果往更好的方向發展，最該避免做哪件事？">最該避免做哪件事？</button>
+          </div>
+          <div class="followup-input-row">
+            <input type="text" id="followupInput" class="elegant-input" maxlength="200" placeholder="輸入你想進一步追問的細節……" />
+            <button type="button" id="btnSendFollowup" class="btn-primary-rect btn-sm">送出追問</button>
+          </div>
+          <div id="followupThread" class="followup-thread"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>東西方神諭合參 ・ 塔羅／雷諾曼與六十甲子籤僅供靜心省思與方向參考</p>
+  </footer>
+
+  <!-- Reading Journal Modal -->
+  <div id="journalModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
+    <div class="modal-box modal-wide">
+      <div class="modal-head">
+        <h3 id="journalModalTitle">我的占卜日記（本機儲存）</h3>
+        <button type="button" id="btnCloseJournal" class="close-x" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-content journal-scroll" id="journalList"></div>
+      <div class="modal-foot">
+        <button type="button" id="btnClearJournal" class="pill pill-sm">清空全部日記</button>
+        <button type="button" id="btnCloseJournalFoot" class="btn-primary-rect btn-sm">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Key Modal -->
+  <div id="apiModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="apiModalTitle">Gemini API 金鑰設定</h3>
+        <button type="button" id="btnCloseModal" class="close-x" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-note">
+          純靜態自用版會將金鑰安全保存在<strong>您這台裝置的瀏覽器 <code>localStorage</code></strong>（完全不會上傳到 GitHub，換手機或電腦第一次開啟貼一次即可記住，隨時可一鍵清除）。
+        </p>
+        <div class="field-block">
+          <label for="customApiKeyInput" class="field-label">您的 Gemini API Key（僅存於本機瀏覽器）</label>
+          <input type="password" id="customApiKeyInput" class="elegant-input" placeholder="AIzaSy..." autocomplete="off" />
+        </div>
+        <p class="modal-note">
+          還沒有金鑰？可至 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio 申請 ↗</a>，或直接使用「一鍵複製完整 Prompt」貼至網頁版 Gemini。
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btnClearCustomKey" class="pill pill-sm">清除金鑰</button>
+        <button type="button" id="btnSaveCustomKey" class="btn-primary-rect btn-sm">套用金鑰</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
