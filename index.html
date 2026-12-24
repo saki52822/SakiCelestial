@@ -422,6 +422,37 @@
         </div>
       </div>
 
+      <!-- Left-Brain Built-in Spread Diagnosis Card (Zero AI / Zero API Key Needed!) -->
+      <div id="diagnosisCard" class="paper-card diagnosis-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker">❧ 內建知識庫即時診斷・免 API Key 即可檢視</span>
+            <h2 class="section-heading" id="diagnosisTitle">牌陣能量結構分析</h2>
+          </div>
+          <div class="diagnosis-badges" id="diagnosisBadges"></div>
+        </div>
+
+        <div class="diagnosis-bars" id="diagnosisBars"></div>
+
+        <div id="diagnosisCombosWrap" class="diagnosis-combos hidden">
+          <span class="field-label">偵測到的經典牌組共鳴</span>
+          <div class="combo-list" id="diagnosisCombosList"></div>
+        </div>
+
+        <div id="diagnosisInsightsWrap" class="diagnosis-insights hidden">
+          <span class="field-label">結構洞察重點</span>
+          <ul class="diagnosis-ul" id="diagnosisInsightsList"></ul>
+        </div>
+
+        <div id="diagnosisSynergyBox" class="diagnosis-synergy hidden">
+          <div class="synergy-head">
+            <span class="synergy-pill" id="diagnosisSynergyBadge">東西方節奏對照</span>
+            <strong id="diagnosisSynergyVerdict"></strong>
+          </div>
+          <p id="diagnosisSynergyDetail"></p>
+        </div>
+      </div>
+
       <!-- Step 2: Seven Kings Official Website Guide -->
       <div id="step2Panel" class="paper-card temple-card hidden">
         <div class="card-head">
@@ -629,7 +660,7 @@
             啟動東西方合參解讀
           </button>
           <button type="button" id="btnInterpretYueLao" class="btn-yuelao-rect hidden" disabled>
-            啟動月老 × 牌陣姻緣合參
+            啟動東西方合參解讀
           </button>
           <button type="button" id="btnInterpretPure" class="btn-primary-rect">
             開始 AI 牌陣解讀
@@ -783,6 +814,7 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="./oracle_engine.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

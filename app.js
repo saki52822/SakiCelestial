@@ -226,6 +226,18 @@
     btnRevealAll: $('btnRevealAll'),
     btnReshuffle: $('btnReshuffle'),
     spreadDisplay: $('spreadDisplay'),
+    diagnosisCard: $('diagnosisCard'),
+    diagnosisTitle: $('diagnosisTitle'),
+    diagnosisBadges: $('diagnosisBadges'),
+    diagnosisBars: $('diagnosisBars'),
+    diagnosisCombosWrap: $('diagnosisCombosWrap'),
+    diagnosisCombosList: $('diagnosisCombosList'),
+    diagnosisInsightsWrap: $('diagnosisInsightsWrap'),
+    diagnosisInsightsList: $('diagnosisInsightsList'),
+    diagnosisSynergyBox: $('diagnosisSynergyBox'),
+    diagnosisSynergyBadge: $('diagnosisSynergyBadge'),
+    diagnosisSynergyVerdict: $('diagnosisSynergyVerdict'),
+    diagnosisSynergyDetail: $('diagnosisSynergyDetail'),
     step2Panel: $('step2Panel'),
     step2YueLaoPanel: $('step2YueLaoPanel'),
     templeOfficialLink: $('templeOfficialLink'),
@@ -618,6 +630,18 @@
         ? `\n【抽牌脈絡】使用者於第 ${state.cutIndex} 張處切牌後依序親選此牌陣，請尊重此牌陣順序。`
         : '';
 
+    let diagnosisSection = '';
+    if (window.OracleEngine) {
+      const diag = window.OracleEngine.analyzeSpread(
+        cards,
+        state.systemName,
+        selectedLot,
+        selectedYueLao
+      );
+      const diagBlock = window.OracleEngine.formatDiagnosisForPrompt(diag);
+      if (diagBlock) diagnosisSection = `\n\n${diagBlock}`;
+    }
+
     return (
       `${roleHeader}\n\n` +
       `${GENDER_NEUTRAL_RULE}\n\n` +
@@ -625,7 +649,7 @@
       `【AI 解讀師角色設定 — ${persona.label}】\n${persona.instruction}\n\n` +
       `我想透過 ${systemDisplay} 占卜以下問題（${modeHint}）：\n\n` +
       metaLines.join('\n') +
-      `\n${cardsListText}${ritualLine}\n\n` +
+      `\n${cardsListText}${ritualLine}${diagnosisSection}\n\n` +
       rules +
       fusionSection
     );
@@ -1278,6 +1302,9 @@
       renderChannelStep3UI();
       renderLotPreview();
       renderYueLaoPreview();
+      renderDiagnosisCard();
+    } else if (els.diagnosisCard) {
+      els.diagnosisCard.classList.add('hidden');
     }
   }
 
@@ -1296,8 +1323,8 @@
       els.btnInterpretPure.className = 'pill';
     } else if (isYueLao) {
       els.step3Kicker.textContent = '❧ 步驟三・帶回月老籤號與姻緣合參';
-      els.step3Heading.textContent = '選擇霞海月老籤號 (1~100)，啟動姻緣合參';
-      els.btnInterpretPure.textContent = '略過月老籤，先只看牌陣';
+      els.step3Heading.textContent = '選擇霞海月老籤號 (1~100)，啟動東西方合參解讀';
+      els.btnInterpretPure.textContent = '略過籤詩，先只看牌陣';
       els.btnInterpretPure.className = 'pill';
     } else {
       els.step3Kicker.textContent = '❧ 步驟二・AI 牌陣解讀';
@@ -1401,6 +1428,7 @@
           state.flippedSlots.push(idx);
           saveSession();
           renderSpreadCards();
+          renderDiagnosisCard();
         }
       };
       wrapper.addEventListener('click', flip);
@@ -1415,6 +1443,88 @@
     });
 
     els.spreadDisplay.appendChild(frag);
+  }
+
+  function renderDiagnosisCard() {
+    if (!els.diagnosisCard || !window.OracleEngine) return;
+    const ready =
+      state.phase === 'done' &&
+      state.pickedCards.length > 0 &&
+      state.flippedSlots.length === state.pickedCards.length;
+    if (!ready) {
+      els.diagnosisCard.classList.add('hidden');
+      return;
+    }
+
+    const activeSevenLot =
+      state.channelMode === 'fusion' && state.lotNumber
+        ? state.lots.find((l) => String(l.number) === String(state.lotNumber)) || null
+        : null;
+    const activeYueLao = state.channelMode === 'yuelao' ? getSelectedYueLaoLot() : null;
+
+    const diag = window.OracleEngine.analyzeSpread(
+      state.pickedCards,
+      state.systemName,
+      activeSevenLot,
+      activeYueLao
+    );
+    if (!diag || (!diag.metrics.length && !diag.insights.length)) {
+      els.diagnosisCard.classList.add('hidden');
+      return;
+    }
+
+    els.diagnosisCard.classList.remove('hidden');
+    els.diagnosisTitle.textContent =
+      state.systemName === 'Tarot' ? '塔羅四元素與牌陣結構診斷' : '雷諾曼氣場與組合結構診斷';
+
+    els.diagnosisBadges.innerHTML = (diag.badges || [])
+      .map((b) => `<span class="meta-chip">${escapeHtml(b)}</span>`)
+      .join('');
+
+    els.diagnosisBars.innerHTML = (diag.metrics || [])
+      .map(
+        (m) => `
+      <div class="diag-bar-item">
+        <div class="diag-bar-top">
+          <span>${escapeHtml(m.label)}</span>
+          <span>${m.count} 張（${m.pct}%）</span>
+        </div>
+        <div class="diag-track">
+          <div class="diag-fill ${escapeHtml(m.key)}" style="width: ${Math.min(100, Math.max(0, m.pct))}%"></div>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    if (diag.combos && diag.combos.length) {
+      els.diagnosisCombosWrap.classList.remove('hidden');
+      els.diagnosisCombosList.innerHTML = diag.combos
+        .map(
+          (cb) =>
+            `<div class="combo-item"><span class="combo-tag">${escapeHtml(cb.tag)}</span>${escapeHtml(cb.note)}</div>`
+        )
+        .join('');
+    } else {
+      els.diagnosisCombosWrap.classList.add('hidden');
+    }
+
+    if (diag.insights && diag.insights.length) {
+      els.diagnosisInsightsWrap.classList.remove('hidden');
+      els.diagnosisInsightsList.innerHTML = diag.insights
+        .map((ins) => `<li>${escapeHtml(ins)}</li>`)
+        .join('');
+    } else {
+      els.diagnosisInsightsWrap.classList.add('hidden');
+    }
+
+    if (diag.east_synergy) {
+      els.diagnosisSynergyBox.classList.remove('hidden');
+      els.diagnosisSynergyBadge.textContent = `${diag.east_synergy.oracle_name} × 牌陣對照`;
+      els.diagnosisSynergyVerdict.textContent = diag.east_synergy.verdict;
+      els.diagnosisSynergyDetail.textContent = diag.east_synergy.detail;
+    } else {
+      els.diagnosisSynergyBox.classList.add('hidden');
+    }
   }
 
   function renderLotOptions() {
@@ -2200,12 +2310,14 @@
       state.flippedSlots = state.pickedCards.map((_, i) => i);
       saveSession();
       renderSpreadCards();
+      renderDiagnosisCard();
     });
 
     els.lotSelect.addEventListener('change', (e) => {
       state.lotNumber = e.target.value;
       saveSession();
       renderLotPreview();
+      renderDiagnosisCard();
       if (els.promptDrawer.open) refreshPromptPreview();
     });
 
@@ -2218,6 +2330,7 @@
       }
       saveSession();
       renderLotPreview();
+      renderDiagnosisCard();
       if (els.promptDrawer.open) refreshPromptPreview();
     });
 
@@ -2225,6 +2338,7 @@
       state.lotNumber = '';
       saveSession();
       renderLotPreview();
+      renderDiagnosisCard();
       if (els.promptDrawer.open) refreshPromptPreview();
     });
 
@@ -2233,6 +2347,7 @@
         state.yuelaoNumber = e.target.value;
         saveSession();
         renderYueLaoPreview();
+        renderDiagnosisCard();
         if (els.promptDrawer.open) refreshPromptPreview();
       });
     }
@@ -2246,6 +2361,7 @@
         }
         saveSession();
         renderYueLaoPreview();
+        renderDiagnosisCard();
         if (els.promptDrawer.open) refreshPromptPreview();
       });
     }
@@ -2263,6 +2379,7 @@
         state.yuelaoPoem = '';
         saveSession();
         renderYueLaoPreview();
+        renderDiagnosisCard();
         if (els.promptDrawer.open) refreshPromptPreview();
       });
     }
@@ -2471,11 +2588,12 @@
     if (els.yuelaoLotsListLink) els.yuelaoLotsListLink.href = YUELAO_LOTS_LIST_URL;
 
     try {
-      const [tarotRes, lenRes, lotsRes, yuelaoRes, manifestRes] = await Promise.all([
+      const [tarotRes, lenRes, lotsRes, yuelaoRes, kbRes, manifestRes] = await Promise.all([
         fetch('./data/tarot.json'),
         fetch('./data/lenormand.json'),
         fetch('./data/sixty_lots.json'),
         fetch('./data/yuelao_lots.json'),
+        fetch('./data/oracle_kb.json').catch(() => null),
         fetch('./data/card_art_manifest.json').catch(() => null),
       ]);
 
@@ -2483,6 +2601,9 @@
       state.decks.lenormand = await lenRes.json();
       state.lots = await lotsRes.json();
       state.yuelaoLots = await yuelaoRes.json();
+      if (kbRes && kbRes.ok && window.OracleEngine) {
+        window.OracleEngine.setKnowledgeBase(await kbRes.json());
+      }
 
       if (manifestRes && manifestRes.ok) {
         const list = await manifestRes.json();
