@@ -16,47 +16,124 @@
   <!-- Minimal Art Nouveau Header -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-wrap">
+      <div class="brand-wrap" id="brandHomeBtn" role="button" tabindex="0" title="回到主頁">
         <span class="brand-avatar">
           <img src="./logo-pear.jpg" alt="Saki 水梨吉祥物" class="brand-avatar-img" />
         </span>
         <div>
           <h1 class="brand-title">Saki's Oracle Crossroad</h1>
-          <p class="brand-sub" id="brandSub">塔羅・雷諾曼牌陣占卜，為你梳理當下指引。</p>
+          <p class="brand-sub" id="brandSub">東西方神諭合參，為你指點迷津。</p>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" id="btnOpenJournal" class="pill pill-sm" title="查看過去的占卜與求籤紀錄">
-          占卜日記 <span id="journalCountBadge" class="count-dot">0</span>
-        </button>
+        <button type="button" id="btnResetAll" class="pill pill-sm" title="回到首頁">首頁</button>
         <button type="button" id="btnApiSettings" class="pill pill-sm" title="設定 Gemini API Key">
           <span class="status-dot" id="apiStatusDot"></span>
           <span id="apiStatusLabel">API 設定</span>
         </button>
-        <button type="button" id="btnResetAll" class="pill pill-sm">重新開始</button>
+        <button type="button" id="btnOpenJournal" class="pill pill-sm" title="查看過去的占卜與求籤紀錄">
+          占卜日記 <span id="journalCountBadge" class="count-dot">0</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="page-wrap">
-    <!-- Refined Editorial Three-Channel Navigation Bar -->
-    <nav class="channel-nav" id="channelSelector" role="tablist" aria-label="占卜渠道切換">
+    <!-- ========================================================= -->
+    <!-- VIEW 0: EDITORIAL THREE-PORTAL LANDING HOME PAGE          -->
+    <!-- ========================================================= -->
+    <section id="homeView" class="home-portal-view">
+      <div class="home-hero">
+        <span class="home-kicker">✦ 東西方神諭交會之處 ✦</span>
+        <h2 class="home-title">請選擇今日的問事方式</h2>
+        <p class="home-lead">挑選最適合此刻心境的占卜路徑，點擊卡片即可進入設定問題並開始洗牌抽牌。</p>
+      </div>
+
+      <div class="portal-grid" id="homePortalGrid">
+        <!-- Portal 1: Pure Tarot & Lenormand -->
+        <button type="button" class="portal-card portal-pure" data-home-channel="pure">
+          <div class="portal-art-frame">
+            <img src="./home-pure.svg" alt="塔羅・雷諾曼獨占插圖" class="portal-art-img" />
+            <span class="portal-badge">✦ 西方牌陣</span>
+          </div>
+          <div class="portal-body">
+            <h3 class="portal-name">塔羅・雷諾曼獨占</h3>
+            <p class="portal-desc">
+              透過 78 張塔羅牌或 36 張雷諾曼牌陣，從現況、內在盲點與事件脈絡切入，快速釐清眼前方向與行動建議。
+            </p>
+            <div class="portal-tags">
+              <span>日常迷惘</span>
+              <span>職場決策</span>
+              <span>感情梳理</span>
+            </div>
+            <span class="portal-cta">進入純牌陣占卜 →</span>
+          </div>
+        </button>
+
+        <!-- Portal 2: Seven Kings Fusion -->
+        <button type="button" class="portal-card portal-fusion" data-home-channel="fusion">
+          <div class="portal-art-frame">
+            <img src="./home-fusion.svg" alt="七王爺靈籤合參插圖" class="portal-art-img" />
+            <span class="portal-badge badge-fusion">✦ 東港鎮海宮</span>
+          </div>
+          <div class="portal-body">
+            <h3 class="portal-name">七王爺靈籤合參</h3>
+            <p class="portal-desc">
+              先於站內洗牌抽牌暫存，再親赴東港鎮海宮官網向七王爺求取六十甲子靈籤，由東西方神諭交叉比對時機與策略。
+            </p>
+            <div class="portal-tags">
+              <span>重大抉擇</span>
+              <span>求職轉職</span>
+              <span>運勢走向</span>
+            </div>
+            <span class="portal-cta cta-fusion">進入七王爺合參 →</span>
+          </div>
+        </button>
+
+        <!-- Portal 3: Xiahai Yue Lao Fusion -->
+        <button type="button" class="portal-card portal-yuelao" data-home-channel="yuelao">
+          <div class="portal-art-frame">
+            <img src="./home-yuelao.svg" alt="霞海月老姻緣合參插圖" class="portal-art-img" />
+            <span class="portal-badge badge-yuelao">✦ 台北霞海城隍廟</span>
+          </div>
+          <div class="portal-body">
+            <h3 class="portal-name">霞海月老姻緣合參</h3>
+            <p class="portal-desc">
+              專為感情與緣分打造的合參通道，結合站內牌陣與《你的在線月老》百首靈籤，細膩解析雙方心態與桃花時機。
+            </p>
+            <div class="portal-tags">
+              <span>單身求緣</span>
+              <span>曖昧升溫</span>
+              <span>復合解惑</span>
+            </div>
+            <span class="portal-cta cta-yuelao">進入霞海月老合參 →</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="homeResumeRow" class="home-resume-row hidden">
+        <button type="button" id="btnHomeResumeRitual" class="pill">回到剛剛已抽好的牌陣 →</button>
+      </div>
+    </section>
+
+    <!-- Refined Editorial Three-Channel Navigation Bar (Shown in Setup & Ritual) -->
+    <nav class="channel-nav hidden" id="channelSelector" role="tablist" aria-label="占卜渠道切換">
       <button type="button" class="channel-tab active" data-channel="pure" role="tab" aria-selected="true">
         <span class="tab-ornament">✦</span>
         <span>塔羅・雷諾曼獨占</span>
       </button>
       <span class="channel-divider" aria-hidden="true">·</span>
       <button type="button" class="channel-tab" data-channel="fusion" role="tab" aria-selected="false">
-        <span class="tab-ornament temple-orn">籤</span>
+        <span class="tab-ornament">✦</span>
         <span>七王爺靈籤合參</span>
       </button>
       <span class="channel-divider" aria-hidden="true">·</span>
       <button type="button" class="channel-tab" data-channel="yuelao" role="tab" aria-selected="false">
-        <span class="tab-ornament yuelao-orn">緣</span>
+        <span class="tab-ornament">✦</span>
         <span>霞海月老姻緣合參</span>
       </button>
     </nav>
-    <p class="channel-subtitle" id="channelSubtitle">靜心洗牌與切牌，專注牌陣脈絡為你梳理當下狀態與行動方向。</p>
+    <p class="channel-subtitle hidden" id="channelSubtitle">靜心洗牌與切牌，專注牌陣脈絡為你梳理當下狀態與行動方向。</p>
 
     <!-- Restored Session Notice -->
     <div id="restoredBanner" class="notice-bar hidden">
@@ -67,7 +144,7 @@
     <!-- ========================================================= -->
     <!-- VIEW 1: ORIGINAL TWO-ZONE RITUAL SETUP                    -->
     <!-- ========================================================= -->
-    <section id="setupView" class="mucha-frame-shell">
+    <section id="setupView" class="mucha-frame-shell hidden">
       <!-- Sage Green Botanical Vine Corner Ornaments -->
       <svg class="vine-corner tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
@@ -228,6 +305,7 @@
         <div class="form-footer-actions">
           <button type="button" id="btnBeginRitual" class="btn-primary-rect">開始抽牌</button>
           <button type="button" id="btnClearForm" class="pill">重設欄位</button>
+          <button type="button" id="btnBackToHome" class="pill">← 返回主頁</button>
           <button type="button" id="btnResumeRitual" class="pill hidden">回到已抽牌陣 →</button>
         </div>
       </div>
@@ -616,11 +694,50 @@
           <div id="followupThread" class="followup-thread"></div>
         </div>
       </div>
+
+      <!-- Ceremonial Session Conclusion Bar (Always at Bottom Once Reading Ready) -->
+      <div id="ritualClosingBar" class="paper-card closing-card hidden">
+        <div class="closing-ornament" aria-hidden="true">── ✦ ──</div>
+        <p class="closing-prompt">若本次問事已獲得清晰方向，可結束本次占卜，或立即開啟下一題。</p>
+        <div class="closing-actions">
+          <button type="button" id="btnConcludeReading" class="pill closing-btn-end">
+            結束本次占卜
+          </button>
+          <button type="button" id="btnAskNewQuestion" class="btn-primary-rect closing-btn-new">
+            開啟新的占卜
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SERENE CEREMONIAL CLOSING VIEW                    -->
+    <!-- ========================================================= -->
+    <section id="closedView" class="mucha-frame-shell closed-shell hidden">
+      <div class="closed-inner">
+        <span class="closed-emblem">
+          <img src="./logo-pear.jpg" alt="Saki 水梨徽章" class="brand-avatar-img" />
+        </span>
+        <h2 class="closed-title">本次占卜已結束</h2>
+        <p class="closed-blessing" id="closedBlessingText">
+          若有進行 AI 解讀與追問，完整內容皆已妥善收錄於「占卜日記」，隨時可回顧覆盤。
+        </p>
+        <div class="closing-ornament" aria-hidden="true">── ✦ ──</div>
+        <div class="closing-actions">
+          <button type="button" id="btnClosedNewQuestion" class="btn-primary-rect">
+            開啟新的占卜
+          </button>
+          <button type="button" id="btnClosedOpenJournal" class="pill">
+            回顧占卜日記
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>Saki's Oracle Crossroad ・ 東西方神諭合參，為你指點迷津（僅供靜心省思與方向參考）</p>
+    <p class="footer-pear-note">網站若有疑問，請訊息你們的麻吉水梨LINE帳號，水梨會盡快上線回覆/維修( •̀ᴗ•́ )و</p>
   </footer>
 
   <!-- Reading Journal Modal -->

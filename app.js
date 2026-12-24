@@ -105,7 +105,7 @@
     decks: { tarot: [], lenormand: [] },
     lots: [],
     yuelaoLots: [],
-    view: 'setup',
+    view: 'home',
     channelMode: 'pure',
     systemName: 'Tarot',
     allowReversal: true,
@@ -132,6 +132,7 @@
     lastOracleMode: 'none',
     interpretation: '',
     followups: [],
+    currentJournalId: '',
     isStreaming: false,
     abortController: null,
   };
@@ -148,9 +149,21 @@
     restoredBanner: $('restoredBanner'),
     restoredBannerText: $('restoredBannerText'),
     btnDismissBanner: $('btnDismissBanner'),
+    brandHomeBtn: $('brandHomeBtn'),
     brandSub: $('brandSub'),
+    homeView: $('homeView'),
+    homePortalGrid: $('homePortalGrid'),
+    homeResumeRow: $('homeResumeRow'),
+    btnHomeResumeRitual: $('btnHomeResumeRitual'),
+    btnBackToHome: $('btnBackToHome'),
     setupView: $('setupView'),
     ritualView: $('ritualView'),
+    closedView: $('closedView'),
+    ritualClosingBar: $('ritualClosingBar'),
+    btnConcludeReading: $('btnConcludeReading'),
+    btnAskNewQuestion: $('btnAskNewQuestion'),
+    btnClosedNewQuestion: $('btnClosedNewQuestion'),
+    btnClosedOpenJournal: $('btnClosedOpenJournal'),
     channelSelector: $('channelSelector'),
     channelSubtitle: $('channelSubtitle'),
     fusionFlowStrip: $('fusionFlowStrip'),
@@ -774,8 +787,11 @@
       ? `霞海月老 第 ${ylLot.number} 籤（${ylLot.fortune}）${ylLot.title}`
       : '';
 
+    const entryId = state.currentJournalId || `j-${Date.now()}`;
+    state.currentJournalId = entryId;
+
     const entry = {
-      id: `j-${Date.now()}`,
+      id: entryId,
       createdAt: new Date().toLocaleString('zh-TW', { hour12: false }),
       channelMode: state.channelMode,
       systemName: state.systemName,
@@ -792,10 +808,16 @@
       yuelaoPoem: ylLot ? state.yuelaoPoem : '',
       lastOracleMode: state.lastOracleMode,
       interpretation: state.interpretation,
-      followups: state.followups,
+      followups: state.followups.filter((f) => !f.failed),
     };
 
-    list.unshift(entry);
+    const existingIdx = list.findIndex((item) => item.id === entryId);
+    if (existingIdx !== -1) {
+      entry.createdAt = list[existingIdx].createdAt;
+      list[existingIdx] = entry;
+    } else {
+      list.unshift(entry);
+    }
     saveJournalList(list);
     if (!silent) showToast('已存入占卜日記，隨時可從右上角回看覆盤');
   }
@@ -974,7 +996,7 @@
         return true;
       }
       state.phase = 'idle';
-      state.view = 'setup';
+      state.view = 'home';
       return false;
     } catch (_) {
       return false;
@@ -1014,6 +1036,12 @@
   }
 
   function renderChannelNav() {
+    const isHome = state.view === 'home';
+    const isClosed = state.view === 'closed';
+    const hideNav = isHome || isClosed;
+    els.channelSelector.classList.toggle('hidden', hideNav);
+    if (els.channelSubtitle) els.channelSubtitle.classList.toggle('hidden', hideNav);
+
     const isFusion = state.channelMode === 'fusion';
     const isYueLao = state.channelMode === 'yuelao';
     els.channelSelector.querySelectorAll('.channel-tab').forEach((btn) => {
@@ -1022,7 +1050,7 @@
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
     if (els.brandSub) {
-      els.brandSub.textContent = isFusion || isYueLao
+      els.brandSub.textContent = isHome || isFusion || isYueLao
         ? '東西方神諭合參，為你指點迷津。'
         : '塔羅・雷諾曼牌陣占卜，為你梳理當下指引。';
     }
@@ -1111,15 +1139,25 @@
   }
 
   function renderView() {
+    const inHome = state.view === 'home';
     const inRitual = state.view === 'ritual';
-    els.setupView.classList.toggle('hidden', inRitual);
+    const inClosed = state.view === 'closed';
+    if (els.homeView) els.homeView.classList.toggle('hidden', !inHome);
+    els.setupView.classList.toggle('hidden', inHome || inRitual || inClosed);
     els.ritualView.classList.toggle('hidden', !inRitual);
+    if (els.closedView) els.closedView.classList.toggle('hidden', !inClosed);
 
-    if (inRitual) {
+    if (inHome) {
+      renderChannelNav();
+      const hasDrawn = state.phase === 'done' && state.pickedCards.length === state.targetCount;
+      if (els.homeResumeRow) els.homeResumeRow.classList.toggle('hidden', !hasDrawn);
+    } else if (inRitual) {
       renderChannelNav();
       syncPersonaSelectors();
       renderSummaryStrip();
       renderPhase();
+    } else if (inClosed) {
+      renderChannelNav();
     } else {
       renderFormState();
     }
@@ -1229,6 +1267,9 @@
       els.step2YueLaoPanel.classList.toggle('hidden', !(doneReady && isYueLao));
     }
     els.step3Panel.classList.toggle('hidden', !doneReady);
+    if (els.ritualClosingBar) {
+      els.ritualClosingBar.classList.toggle('hidden', !doneReady);
+    }
 
     if (doneReady) {
       els.doneSummaryPill.textContent = `${state.systemName === 'Tarot' ? '塔羅牌' : '雷諾曼'}・${state.targetCount === 9 ? '9 宮格' : `${state.targetCount} 張`}`;
@@ -1559,6 +1600,7 @@
     state.flippedSlots = [];
     state.interpretation = '';
     state.followups = [];
+    state.currentJournalId = '';
     els.resultPanel.classList.add('hidden');
     state.phase = 'shuffling';
     renderPhase();
@@ -1639,6 +1681,7 @@
     state.phase = 'done';
     state.interpretation = '';
     state.followups = [];
+    state.currentJournalId = '';
     els.resultPanel.classList.add('hidden');
     saveSession();
     renderPhase();
@@ -1666,6 +1709,7 @@
     state.lastOracleMode = oracleMode;
     state.interpretation = '';
     state.followups = [];
+    state.currentJournalId = '';
 
     els.resultPanel.classList.remove('hidden');
     els.resultError.classList.add('hidden');
@@ -1765,6 +1809,7 @@
             renderFollowupThread();
           });
           saveSession();
+          addCurrentToJournal(true);
         } catch (err) {
           if (err.name === 'AbortError') break;
           entry.failed = true;
@@ -1873,6 +1918,51 @@
   }
 
   function bindEvents() {
+    const goHome = () => {
+      state.view = 'home';
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (els.brandHomeBtn) {
+      els.brandHomeBtn.addEventListener('click', goHome);
+      els.brandHomeBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goHome();
+        }
+      });
+    }
+
+    if (els.btnBackToHome) {
+      els.btnBackToHome.addEventListener('click', goHome);
+    }
+
+    if (els.btnHomeResumeRitual) {
+      els.btnHomeResumeRitual.addEventListener('click', () => {
+        state.view = 'ritual';
+        renderView();
+      });
+    }
+
+    if (els.homePortalGrid) {
+      els.homePortalGrid.querySelectorAll('[data-home-channel]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ch = btn.dataset.homeChannel;
+          state.channelMode = ['pure', 'fusion', 'yuelao'].includes(ch) ? ch : 'pure';
+          if (state.channelMode === 'yuelao' && !state.question.trim()) {
+            state.category = '感情關係';
+          } else if (state.channelMode !== 'yuelao' && state.category === '感情關係' && !state.question.trim()) {
+            state.category = '現職卡關';
+          }
+          state.view = 'setup';
+          saveSession();
+          renderView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
     els.channelSelector.querySelectorAll('.channel-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         const raw = btn.dataset.channel;
@@ -1888,6 +1978,9 @@
           renderSummaryStrip();
           renderPhase();
           if (els.promptDrawer.open) refreshPromptPreview();
+        } else if (state.view === 'closed') {
+          state.view = 'setup';
+          renderView();
         } else {
           renderFormState();
         }
@@ -2271,15 +2364,10 @@
       showToast('已清空占卜日記');
     });
 
-    els.btnResetAll.addEventListener('click', () => {
+    const clearActiveReadingData = () => {
       if (state.abortController) state.abortController.abort();
       localStorage.removeItem(STORAGE_KEY);
-      state.view = 'setup';
       state.question = '';
-      state.category = '現職卡關';
-      state.timeframe = '1 個月內';
-      state.personaTone = 'gentle';
-      state.readingDepth = 'detailed';
       state.significatorMode = 'auto';
       state.autoSignificatorId = '';
       state.phase = 'idle';
@@ -2289,16 +2377,53 @@
       state.flippedSlots = [];
       state.lotNumber = '';
       state.yuelaoNumber = '';
-      state.yuelaoLoveStatus = '單身求良緣';
       state.yuelaoPoem = '';
       state.lastOracleMode = 'none';
       state.interpretation = '';
       state.followups = [];
+      state.currentJournalId = '';
       els.restoredBanner.classList.add('hidden');
       els.resultPanel.classList.add('hidden');
       els.promptDrawer.open = false;
+    };
+
+    const startNewQuestionFlow = (goToHome = false) => {
+      if (state.interpretation) addCurrentToJournal(true);
+      clearActiveReadingData();
+      state.view = goToHome ? 'home' : 'setup';
       renderView();
-      showToast('已清除暫存，重新開始');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!goToHome && els.questionInput) els.questionInput.focus();
+      showToast(goToHome ? '請選擇下一次占卜的方式' : '已準備好全新占卜，請寫下你的下一個問題');
+    };
+
+    const concludeCurrentReading = () => {
+      if (state.interpretation) addCurrentToJournal(true);
+      clearActiveReadingData();
+      state.view = 'closed';
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('本次占卜已結束');
+    };
+
+    if (els.btnConcludeReading) {
+      els.btnConcludeReading.addEventListener('click', concludeCurrentReading);
+    }
+    if (els.btnAskNewQuestion) {
+      els.btnAskNewQuestion.addEventListener('click', () => startNewQuestionFlow(false));
+    }
+    if (els.btnClosedNewQuestion) {
+      els.btnClosedNewQuestion.addEventListener('click', () => startNewQuestionFlow(true));
+    }
+    if (els.btnClosedOpenJournal) {
+      els.btnClosedOpenJournal.addEventListener('click', () => {
+        renderJournalModal();
+        els.journalModal.classList.remove('hidden');
+      });
+    }
+
+    els.btnResetAll.addEventListener('click', () => {
+      goHome();
     });
 
     els.btnDismissBanner.addEventListener('click', () => {

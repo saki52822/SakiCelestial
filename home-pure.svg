@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <radialGradient id="bgPure" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#fdfaf5"/>
+      <stop offset="65%" stop-color="#f5ede3"/>
+      <stop offset="100%" stop-color="#eadfd0"/>
+    </radialGradient>
+    <radialGradient id="haloPure" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#c7af83" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#b48385" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#f4ede4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#f3e7d8"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4adb0"/>
+      <stop offset="100%" stop-color="#c3989a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Milk-Tea Parchment Canvas -->
+  <rect width="480" height="360" fill="url(#bgPure)"/>
+  <circle cx="240" cy="174" r="142" fill="url(#haloPure)"/>
+
+  <!-- Art Nouveau Outer & Arch Frame -->
+  <rect x="14" y="14" width="452" height="332" rx="10" fill="none" stroke="#c7af83" stroke-width="1.4"/>
+  <rect x="21" y="21" width="438" height="318" rx="7" fill="none" stroke="#c7af83" stroke-opacity="0.45" stroke-width="0.9"/>
+  <path d="M58 339 V168 C58 76 138 34 240 34 C342 34 422 76 422 168 V339" fill="none" stroke="#c7af83" stroke-width="1.3"/>
+  <path d="M68 339 V172 C68 88 144 46 240 46 C336 46 412 88 412 172 V339" fill="none" stroke="#879881" stroke-opacity="0.48" stroke-width="0.9" stroke-dasharray="3 4"/>
+
+  <!-- Botanical Sage Vines & Dusty Rose Blossoms (Corners) -->
+  <g stroke="#879881" fill="none" stroke-width="1.2" stroke-linecap="round">
+    <path d="M26 112 C34 62 66 32 126 26"/>
+    <path d="M36 96 C44 62 68 42 104 36"/>
+    <path d="M454 112 C446 62 414 32 354 26"/>
+    <path d="M444 96 C436 62 412 42 376 36"/>
+    <path d="M26 250 C34 298 62 326 112 334"/>
+    <path d="M454 250 C446 298 418 326 368 334"/>
+  </g>
+  <g fill="#879881" fill-opacity="0.34" stroke="#62755c" stroke-width="0.8">
+    <path d="M52 56 C40 46 48 34 62 42 C60 50 56 54 52 56 Z"/>
+    <path d="M78 40 C72 28 84 22 92 34 C86 38 82 40 78 40 Z"/>
+    <path d="M40 82 C26 78 28 64 42 68 C43 75 42 79 40 82 Z"/>
+    <path d="M428 56 C440 46 432 34 418 42 C420 50 424 54 428 56 Z"/>
+    <path d="M402 40 C408 28 396 22 388 34 C394 38 398 40 402 40 Z"/>
+    <path d="M440 82 C454 78 452 64 438 68 C437 75 438 79 440 82 Z"/>
+    <path d="M46 298 C34 290 38 278 52 284 C51 292 49 296 46 298 Z"/>
+    <path d="M434 298 C446 290 442 278 428 284 C429 292 431 296 434 298 Z"/>
+  </g>
+  <g fill="#b48385" fill-opacity="0.52" stroke="#8c5e61" stroke-width="0.8">
+    <circle cx="42" cy="42" r="6"/>
+    <circle cx="438" cy="42" r="6"/>
+    <circle cx="42" cy="318" r="4.8"/>
+    <circle cx="438" cy="318" r="4.8"/>
+  </g>
+
+  <!-- Celestial Sunburst Ring behind Cards -->
+  <circle cx="240" cy="176" r="88" fill="none" stroke="#c7af83" stroke-width="1.2" stroke-opacity="0.72"/>
+  <circle cx="240" cy="176" r="78" fill="none" stroke="#c7af83" stroke-width="0.8" stroke-dasharray="2 5"/>
+  <g stroke="#c7af83" stroke-opacity="0.55" stroke-width="1">
+    <line x1="240" y1="68" x2="240" y2="84"/>
+    <line x1="240" y1="268" x2="240" y2="284"/>
+    <line x1="132" y1="176" x2="148" y2="176"/>
+    <line x1="332" y1="176" x2="348" y2="176"/>
+    <line x1="164" y1="100" x2="176" y2="112"/>
+    <line x1="316" y1="100" x2="304" y2="112"/>
+    <line x1="164" y1="252" x2="176" y2="240"/>
+    <line x1="316" y1="252" x2="304" y2="240"/>
+  </g>
+
+  <!-- Left Tilted Tarot Card -->
+  <g transform="translate(172 192) rotate(-17)">
+    <rect x="-46" y="-76" width="92" height="152" rx="8" fill="url(#cardGrad)" stroke="#c7af83" stroke-width="1.6"/>
+    <rect x="-40" y="-70" width="80" height="140" rx="5" fill="none" stroke="#c7af83" stroke-opacity="0.65" stroke-width="0.9"/>
+    <path d="M-28 50 V-18 C-28 -44 -14 -56 0 -56 C14 -56 28 -44 28 -18 V50 Z" fill="#879881" fill-opacity="0.14" stroke="#879881" stroke-width="1"/>
+    <!-- Delicate Rose & Leaf Emblem -->
+    <circle cx="0" cy="-12" r="14" fill="#b48385" fill-opacity="0.35" stroke="#8c5e61" stroke-width="1.1"/>
+    <circle cx="0" cy="-12" r="7" fill="none" stroke="#8c5e61" stroke-width="0.9"/>
+    <path d="M0 2 V32 M0 14 C-12 10 -14 2 -4 6 M0 22 C12 18 14 10 4 14" stroke="#62755c" stroke-width="1.1" fill="none"/>
+  </g>
+
+  <!-- Right Tilted Lenormand Card -->
+  <g transform="translate(308 192) rotate(17)">
+    <rect x="-46" y="-76" width="92" height="152" rx="8" fill="url(#cardGrad)" stroke="#c7af83" stroke-width="1.6"/>
+    <rect x="-40" y="-70" width="80" height="140" rx="5" fill="none" stroke="#c7af83" stroke-opacity="0.65" stroke-width="0.9"/>
+    <path d="M-28 50 V-18 C-28 -44 -14 -56 0 -56 C14 -56 28 -44 28 -18 V50 Z" fill="#c7af83" fill-opacity="0.16" stroke="#a58b5c" stroke-width="1"/>
+    <!-- Brass Key & Compass Emblem -->
+    <circle cx="0" cy="-20" r="13" fill="none" stroke="#a58b5c" stroke-width="1.4"/>
+    <circle cx="0" cy="-20" r="5" fill="#c7af83" fill-opacity="0.5"/>
+    <line x1="0" y1="-7" x2="0" y2="34" stroke="#a58b5c" stroke-width="1.6"/>
+    <path d="M0 20 H11 M0 28 H8" stroke="#a58b5c" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center Hero Card (Sun, Crescent Moon & 8-Point Star) -->
+  <g transform="translate(240 182)">
+    <rect x="-54" y="-88" width="108" height="176" rx="9" fill="#fffdf9" stroke="#b48385" stroke-width="1.8"/>
+    <rect x="-47" y="-81" width="94" height="162" rx="6" fill="none" stroke="#c7af83" stroke-width="1.1"/>
+    <path d="M-36 62 V-22 C-36 -54 -18 -68 0 -68 C18 -68 36 -54 36 -22 V62 Z" fill="#f6efe6" stroke="#c7af83" stroke-width="1.1"/>
+    <!-- Crescent Moon -->
+    <path d="M12 -40 A18 18 0 1 0 12 -4 A13 13 0 1 1 12 -40 Z" fill="url(#roseGrad)"/>
+    <!-- Eight-point Star -->
+    <path d="M0 -8 L4 8 L20 12 L4 16 L0 32 L-4 16 L-20 12 L-4 8 Z" fill="#c7af83" stroke="#a58b5c" stroke-width="0.9"/>
+    <circle cx="0" cy="12" r="3.5" fill="#fffdf9"/>
+    <!-- Tiny Decorative Dots -->
+    <circle cx="-18" cy="-42" r="2" fill="#c7af83"/>
+    <circle cx="20" cy="-34" r="1.8" fill="#879881"/>
+    <circle cx="-16" cy="40" r="1.8" fill="#b48385"/>
+    <circle cx="18" cy="42" r="2" fill="#c7af83"/>
+    <line x1="-22" y1="52" x2="22" y2="52" stroke="#c7af83" stroke-width="0.9"/>
+  </g>
+
+  <!-- Floating Celestial Sparkles -->
+  <g fill="#c7af83">
+    <path d="M116 118 L118 124 L124 126 L118 128 L116 134 L114 128 L108 126 L114 124 Z"/>
+    <path d="M364 114 L366 120 L372 122 L366 124 L364 130 L362 124 L356 122 L362 120 Z"/>
+    <circle cx="132" cy="276" r="2.5" fill="#b48385" fill-opacity="0.65"/>
+    <circle cx="350" cy="276" r="2.5" fill="#879881" fill-opacity="0.65"/>
+  </g>
+</svg>
