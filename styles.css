@@ -2376,6 +2376,33 @@ button:disabled {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.local-engine-block {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--gold-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ollama-config-box {
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(135, 152, 129, 0.45);
+  background: rgba(135, 152, 129, 0.08);
+}
+
+.ollama-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ollama-row .elegant-select {
+  flex: 1;
 }
 
 .toast {

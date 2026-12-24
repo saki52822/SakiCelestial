@@ -794,6 +794,27 @@
         <button type="button" id="btnCloseModal" class="close-x" aria-label="關閉">✕</button>
       </div>
       <div class="modal-content">
+        <!-- Local RTX 3060 Ollama Engine Switcher (Shown on Local Server) -->
+        <div id="localEngineBlock" class="local-engine-block hidden">
+          <div class="field-block">
+            <span class="field-label">AI 解讀引擎（本機專屬開關）</span>
+            <div class="pill-group" id="aiProviderSelector">
+              <button type="button" class="pill pill-sm active" data-provider="gemini">Gemini 雲端</button>
+              <button type="button" class="pill pill-sm" data-provider="ollama">本機 3060（Ollama・免 Key）</button>
+            </div>
+          </div>
+          <div id="ollamaConfigBox" class="ollama-config-box hidden">
+            <div class="field-block">
+              <label for="ollamaModelSelect" class="field-label">本機 Ollama 模型</label>
+              <div class="ollama-row">
+                <select id="ollamaModelSelect" class="elegant-select"></select>
+                <button type="button" id="btnRefreshOllama" class="pill pill-sm">重新偵測</button>
+              </div>
+              <p id="ollamaStatusHint" class="modal-note"></p>
+            </div>
+          </div>
+        </div>
+
         <p class="modal-note">
           純靜態自用版會將金鑰安全保存在<strong>您這台裝置的瀏覽器 <code>localStorage</code></strong>（完全不會上傳到 GitHub，換手機或電腦第一次開啟貼一次即可記住，隨時可一鍵清除）。
         </p>
