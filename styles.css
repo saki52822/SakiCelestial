@@ -2251,9 +2251,30 @@ button:disabled {
 .persona-desc,
 .help-popover li,
 .modal-note,
-.followup-done-note {
+.followup-done-note,
+.diagnosis-list li,
+.diagnosis-synergy-detail,
+.portal-desc {
   text-align: justify;
   text-justify: inter-ideograph;
+}
+
+/* Traditional Chinese Editorial 2-Char Paragraph Indent + Clean List Sub-Paragraph Alignment */
+.reading-prose p {
+  text-indent: 2em;
+}
+
+.reading-prose ul,
+.reading-prose ol {
+  padding-left: 1.6em;
+  margin: 0.65em 0;
+}
+
+.reading-prose ul + p,
+.reading-prose ol + p {
+  margin-left: 1.6em;
+  margin-top: -0.25em;
+  text-indent: 2em;
 }
 
 .reading-prose h1,
@@ -2269,6 +2290,18 @@ button:disabled {
   font-size: 1.12rem;
   border-bottom: 1px solid var(--gold-line);
   padding-bottom: 5px;
+}
+
+.reading-prose h3 {
+  display: inline-block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+  background: linear-gradient(104deg, rgba(235, 212, 162, 0.42) 0%, rgba(242, 224, 182, 0.58) 55%, rgba(226, 194, 188, 0.36) 100%);
+  padding: 2px 10px;
+  border-radius: 4px;
+  margin: 1.15em 0 0.45em;
+  line-height: 1.55;
 }
 
 .reading-prose strong {
@@ -2501,5 +2534,45 @@ button:disabled {
   .fan-card,
   .deck-layer {
     transition: none !important;
+  }
+}
+
+/* Clean Magazine-Grade Print / Save-as-PDF Styles */
+@media print {
+  body {
+    background: #fffdf9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .top-header,
+  .channel-nav-wrap,
+  .notice-bar,
+  .ritual-closing-bar,
+  .followup-form-wrap,
+  .followup-chips-row,
+  .result-actions,
+  .modal-mask,
+  .toast,
+  .btn-text,
+  #step2Panel,
+  #step2YueLaoPanel,
+  #step3Panel {
+    display: none !important;
+  }
+  .mucha-frame-shell,
+  .paper-card {
+    box-shadow: none !important;
+    border-color: #d6c5a9 !important;
+  }
+  .reading-prose h2,
+  .reading-prose h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .reading-prose blockquote,
+  .spread-slot,
+  .followup-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
