@@ -687,26 +687,64 @@
   function buildFollowupPromptLocal(basePrompt, previousReading, followupQuestion, previousFollowups = []) {
     const persona = getPersonaProfile(state.personaTone);
     const depth = getDepthProfile(state.readingDepth);
+    const systemDisplay =
+      state.systemName === 'Tarot' ? '塔羅牌 (Tarot)' : '雷諾曼 (Lenormand)';
+    const cards = (state.pickedCards || []).map((c) => ({
+      name: c.isReversed ? `${c.name}（逆位）` : c.name,
+    }));
+    const selectedLot =
+      state.channelMode === 'fusion' && state.lotNumber
+        ? state.lots.find((l) => l.number === state.lotNumber) || null
+        : null;
+    const selectedYueLao =
+      state.channelMode === 'yuelao' && state.yuelaoLotNumber
+        ? state.yuelaoLots.find((l) => l.number === state.yuelaoLotNumber) || null
+        : null;
+
+    let prevClean = previousReading.trim();
+    if (prevClean.length > 1800) prevClean = `${prevClean.slice(0, 1800)}\n…（前文略）`;
+
     let historyBlock = '';
     if (previousFollowups.length) {
       const lines = ['\n【前次延伸追問紀錄】'];
       previousFollowups.forEach((item, idx) => {
         if (item.q && item.a) {
-          lines.push(`追問 ${idx + 1}：${item.q.trim()}\n回應 ${idx + 1}：${item.a.trim()}`);
+          lines.push(`追問 ${idx + 1}：${item.q.trim()}\n回應 ${idx + 1}：${item.a.trim().slice(0, 600)}`);
         }
       });
       if (lines.length > 1) historyBlock = lines.join('\n\n') + '\n';
     }
+
+    const cardsSection = cards.length
+      ? `【本次真實抽出的全部牌面（${systemDisplay}，共 ${cards.length} 張）】\n` +
+        cards.map((c, i) => `${i + 1}. ${c.name}`).join('\n') +
+        '\n【反幻覺鐵律】你只能引用上面清單裡真實抽出的牌名來分析；嚴禁自行加抽新牌，嚴禁編造或提及清單之外的任何牌名！'
+      : `【原牌陣脈絡】\n${basePrompt.slice(0, 1200)}`;
+
+    let lotLine = '【無求籤模式】本次是純牌陣占卜，提問者完全沒有去廟裡抽籤！嚴禁提及籤詩、七王爺、月老或抽籤！';
+    if (selectedLot) {
+      lotLine = `【本次合參七王爺靈籤】第 ${selectedLot.number} 籤（${selectedLot.title || ''}）：${selectedLot.poem}`;
+    } else if (selectedYueLao) {
+      lotLine = `【本次合參霞海月老靈籤】第 ${selectedYueLao.number} 籤：${selectedYueLao.poem}`;
+    } else if (state.channelMode === 'yuelao' && (state.yuelaoPoem || '').trim()) {
+      lotLine = `【本次合參霞海月老靈籤】${state.yuelaoPoem.trim()}`;
+    }
+
+    const origQ = (state.question || '').trim();
+    const origQLine = origQ ? `【原占卜問題】${origQ}\n` : '';
+
     return (
-      `${basePrompt}\n\n` +
-      '---\n' +
-      '【前次完整解讀摘要】\n' +
-      `${previousReading.trim()}\n` +
+      '【前次解讀紀錄（供延續脈絡參考）】\n' +
+      `${prevClean}\n` +
       `${historyBlock}\n` +
       '---\n' +
-      `【使用者延伸追問】（維持性別中立「你／對方」與「${persona.label}」口氣；${depth.followupHint}）\n` +
+      `${origQLine}` +
+      `${cardsSection}\n` +
+      `${lotLine}\n\n` +
+      `【使用者延伸追問】（嚴守性別中立「你／對方」；${depth.followupHint}；直接分段勿濫用圓點，挑 1～2 句重點用 ==...==）\n` +
       `${followupQuestion.trim()}\n\n` +
-      '請直接根據上述同一副牌陣（若有合參籤詩一併結合）回答此追問，不重複前文基礎介紹。\n' +
+      `【AI 解讀師人設 — ${persona.label}（現在立刻用此人設口氣回答追問！）】\n` +
+      `${persona.instruction}\n` +
       `【鎖定】${persona.voiceLock}`
     );
   }
