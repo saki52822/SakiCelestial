@@ -2273,8 +2273,12 @@ button:disabled {
 .reading-prose ul + p,
 .reading-prose ol + p {
   margin-left: 1.6em;
-  margin-top: -0.25em;
   text-indent: 2em;
+}
+
+.reading-prose ul + p,
+.reading-prose ol + p {
+  margin-top: -0.25em;
 }
 
 .reading-prose h1,
@@ -2292,33 +2296,46 @@ button:disabled {
   padding-bottom: 5px;
 }
 
+/* 牌組小標（組合 1+2 等）：無圓點、香檳金漸層柔和底暈 */
 .reading-prose h3 {
   display: inline-block;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--rose-deep);
-  background: linear-gradient(104deg, rgba(235, 212, 162, 0.42) 0%, rgba(242, 224, 182, 0.58) 55%, rgba(226, 194, 188, 0.36) 100%);
+  background: linear-gradient(
+    104deg,
+    rgba(234, 200, 136, 0.34) 0%,
+    rgba(244, 218, 166, 0.48) 55%,
+    rgba(224, 180, 174, 0.26) 100%
+  );
   padding: 2px 10px;
   border-radius: 4px;
   margin: 1.15em 0 0.45em;
   line-height: 1.55;
 }
 
+/* 階段小標（第 1 階段、第 2 階段、短期／中期／長期 等）：無圓點、淡金書籤條 */
+.reading-prose h3.stage-subhead {
+  background: linear-gradient(90deg, rgba(235, 212, 162, 0.28) 0%, rgba(235, 212, 162, 0.08) 100%);
+  border-left: 2.5px solid #c6a063;
+  padding: 2px 12px 2px 10px;
+  border-radius: 0 4px 4px 0;
+}
+
 .reading-prose strong {
   color: var(--rose-deep);
   font-weight: 600;
-  background: linear-gradient(180deg, transparent 58%, rgba(180, 131, 133, 0.16) 58%);
-  padding: 0 2px;
-  border-radius: 2px;
+  background: none;
+  padding: 0;
 }
 
-/* Pastel Champagne-Gold Highlighter for Key Reading Takeaways (==...==) */
+/* 內文重點（==...==）：乾燥玫瑰半粗體＋下半部淡玫瑰底刷 */
 .reading-prose mark.reading-highlight {
-  color: #463a34;
+  color: var(--rose-deep);
   font-weight: 600;
-  background: linear-gradient(104deg, rgba(235, 212, 162, 0.55) 0%, rgba(242, 224, 182, 0.72) 55%, rgba(226, 194, 188, 0.45) 100%);
-  padding: 2px 6px;
-  border-radius: 4px;
+  background: linear-gradient(180deg, transparent 58%, rgba(180, 131, 133, 0.20) 58%);
+  padding: 0 3px;
+  border-radius: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
