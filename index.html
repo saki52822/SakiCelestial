@@ -27,7 +27,7 @@
       </div>
       <div class="header-actions">
         <button type="button" id="btnResetAll" class="pill pill-sm" title="回到首頁">首頁</button>
-        <button type="button" id="btnOpenAbout" class="pill pill-sm" title="關於本站｜水梨講古">關於本站</button>
+        <button type="button" id="btnOpenAbout" class="pill pill-sm" title="關於本站｜開發理念與隱私說明">關於本站</button>
         <button type="button" id="btnApiSettings" class="pill pill-sm" title="設定 Gemini API Key 或本機模型">
           <span class="status-dot" id="apiStatusDot"></span>
           <span id="apiStatusLabel">API 設定</span>
@@ -843,7 +843,7 @@
 
   <footer class="site-footer">
     <p>Saki's Oracle Crossroad ・ 一趟可以隨時停下來的東西方問事旅程（僅供靜心省思與方向參考）</p>
-    <p class="footer-pear-note">網站若有疑問，請訊息你們的麻吉水梨LINE帳號，水梨會盡快上線回覆/維修( •̀ᴗ•́ )و</p>
+    <p class="footer-pear-note">獨立開發與持續維護中 · 所有問事紀錄與金鑰僅存於您的瀏覽器本機 ✦</p>
   </footer>
 
   <!-- About Us / Founder Story Modal -->
@@ -851,41 +851,37 @@
     <div class="modal-box modal-wide about-modal-box">
       <div class="modal-head">
         <div class="about-modal-title-wrap">
-          <img src="./logo-pear.jpg" alt="水梨頭像" class="about-pear-avatar" />
+          <img src="./logo-pear.jpg" alt="Saki 開發者徽章" class="about-pear-avatar" />
           <h3 id="aboutModalTitle">關於本站｜About</h3>
         </div>
         <button type="button" id="btnCloseAbout" class="close-x" aria-label="關閉">✕</button>
       </div>
       <div class="modal-content about-scroll">
         <article class="about-prose">
-          <h4 class="about-subhead">一個從「想求個籤」開始的奇妙計畫 _(┐「ε:)_</h4>
-          <p>人生總會遇到一些讓人猶豫不決的時刻。工作該怎麼選？感情接下來會如何？眼前的困境又該怎麼面對？每當遇到這些問題，我會透過占卜或求籤詩尋找一些指引，讓自己在迷惘的時候，多一個思考的方向。</p>
-          <p>但每次都要找時間去廟裡求籤，好像也有點麻煩（好吧，我就是有點懶）。</p>
-          <p>於是，一個念頭就這樣誕生了：<strong>既然這麼常想問事，不如我自己做一個網站吧！</strong></p>
-          <p>本站以塔羅牌、雷諾曼牌，以及淺草籤、七王爺與月老等傳統求籤文化為靈感，結合 AI 技術，打造一個方便、有趣且能隨時使用的線上占卜空間。無論是生活、工作、感情，或是那些一時不知道該怎麼辦的小煩惱，都可以在這裡抽張牌、求支籤，聽聽不同角度的解讀。</p>
-          <p>至於七王爺與月老的求籤功能，本站採用外部網站連結，而沒有自己重新架設一套系統。原因很簡單：人家廟方自己做的系統已經很完善，而且我自己也覺得很準了，既然如此，就直接把好用的資源分享給大家吧！沒必要重新架設系統。</p>
+          <h4 class="about-subhead">一個從「想求個籤」開始的獨立開發計畫</h4>
+          <p>人生總會遇到一些讓人猶豫不決的時刻。工作該怎麼選？感情接下來會如何？眼前的困境又該怎麼面對？每當遇到這些問題，我會透過占卜或求籤尋找指引，讓自己在迷惘的時候，多一個思考的方向。</p>
+          <p>於是，一個念頭就這樣誕生了：<strong>既然這麼常想問事，不如我自己動手做一個網站吧！</strong></p>
+          <p>本站以塔羅牌、雷諾曼牌，以及東京淺草寺觀音一百籤、東港七王爺與台北霞海月老等傳統求籤文化為靈感，結合前置規則引擎與生成式 AI（支援本機微調模型與雲端 API 雙軌架構），打造一個能隨時停下來、也能層層深入的線上問事空間。</p>
+          <p>至於七王爺與月老的求籤功能，本站特別採用外部官方連結，而沒有自行重造一套抽籤系統。原因很單純：廟方原本架設的求籤流程已經非常完善，與其重複造輪子，不如尊重原始儀式感，直接串接官方資源並專注做好跨系統的合參分析。</p>
 
-          <h4 class="about-subhead">關於占卜 ｡:.ﾟヽ(*´∀`)ﾉﾟ.:｡</h4>
-          <p>本站的塔羅牌與雷諾曼牌面插圖，以及牌陣與籤詩解讀，皆由 AI 協助創作與生成；從牌面象徵、牌卡組合與提問情境出發，提供不同角度的分析與建議。</p>
-          <p>我不希望占卜只是告訴你一個結果，更希望透過牌卡解讀，讓你有機會重新整理思緒，找到自己看待問題的新方向。當然，AI 解讀不代表未來一定會如此發展，請把它當作生活中的參考與自我探索，而不是人生的標準答案。</p>
-          <p>另外，你在這裡輸入的問題、抽到的牌面與淺草籤、占卜日記，以及自行填寫的 API 金鑰，全部都只會保存在你自己的手機或電腦瀏覽器裡，不會回傳留存，連我本人都完全看不到任何紀錄！</p>
+          <h4 class="about-subhead">關於占卜與隱私保護</h4>
+          <p>本站的塔羅牌與雷諾曼牌面插圖，以及多視角牌陣與籤詩解讀，皆由 AI 協助創作與生成；系統會先透過規則引擎計算元素分布、牌陣結構與組合脈絡，再由四種不同思考邏輯的 AI 角色從各自角度提供分析與具體建議。</p>
+          <p>我不希望占卜只是告訴你一個標準答案，更希望透過不同視角的拆解，讓你有機會重新整理思緒、看見原本忽略的盲點。當然，AI 解讀不代表未來必然如此發展，請把它當作生活中的自我探索與決策參考。</p>
+          <p>在隱私設計上，你在這裡輸入的問題、抽到的牌面與淺草籤、占卜日記，以及自行填寫的 API 金鑰，全部都只會保存在你自己的手機或電腦瀏覽器裡，不會回傳資料庫留存，確保問事過程完全私密安心。</p>
 
-          <h4 class="about-subhead">最後，偷偷說一句</h4>
-          <p>這個網站最初只是為了滿足自己的求籤需求，沒想到最後真的把它做出來了。</p>
-          <p>如果真的很好用，請不要吝嗇你的讚美！請大大誇獎我、瘋狂吹捧我水梨！(ﾉ>ω<)ﾉ ♡♡♡</p>
-          <p>祝你每次翻牌、求籤，都能找到一點答案。</p>
+          <h4 class="about-subhead">關於這份作品與後續迭代</h4>
+          <p>這個網站最初只是為了滿足自己的日常問事需求，從零開始一路完成資料整理、規則引擎設計、本機 12B 模型微調與前後端部署，沒想到真的把它一步步完整做出來了。</p>
+          <p>祝你每次翻牌、求籤，都能在迷惘時刻找到一點清晰的方向。</p>
           <div class="about-ps-box">
-            <p class="about-ps-lead"><mark class="reading-highlight">P.S. 目前網站在測試上架階段，暫只開放給水梨親友團使用！</mark></p>
-            <p>如果有親友團以外的人也想體驗，歡迎先跟我說一聲，我再偷偷把網址交給你。</p>
-            <p>畢竟網站還在持續完善中，我還不想這麼早就讓它在網路上公開處刑。萬一做得不夠好被網暴，我水梨大王的玻璃心可能會承受不住。</p>
-            <p>另外，如果使用過程中有遇到什麼問題，或是有任何使用上的建議，都歡迎跟我說！愛你們！</p>
+            <p class="about-ps-lead"><mark class="reading-highlight">P.S. 本站目前處於持續迭代優化階段，歡迎體驗與回饋建議！</mark></p>
+            <p>無論是介面操作流暢度、牌陣與籤詩的解讀準確度，或是實際使用上遇到的任何小問題，都非常歡迎回饋給我作為下一代模型與功能改進的參考。</p>
           </div>
 
-          <div class="about-signoff">—— 你的好朋友水梨</div>
+          <div class="about-signoff">—— 獨立開發者 Saki</div>
         </article>
       </div>
       <div class="modal-foot about-modal-foot">
-        <button type="button" id="btnPraisePear" class="pill pill-sm btn-praise-pear hidden">✦ 誇獎水梨一下 <span id="praiseCountBadge" class="count-dot">0</span></button>
+        <button type="button" id="btnPraisePear" class="pill pill-sm btn-praise-pear hidden">✦ 喜歡這個網站 <span id="praiseCountBadge" class="count-dot">0</span></button>
         <button type="button" id="btnCloseAboutFoot" class="btn-primary-rect btn-sm">關閉</button>
       </div>
     </div>
@@ -946,9 +942,9 @@
       <div class="modal-content">
         <!-- Share Mode Friendly Info (Shown ONLY in SAKI_SHARE_MODE for Friends) -->
         <div id="shareModeInfoBlock" class="share-mode-info hidden">
-          <strong>✦ 目前已連線至水梨專屬 AI 伺服器</strong>
-          <p>這組連結由水梨本機直接提供免費 AI 算牌，你完全不需要設定或申請任何 API Key，直接點「站內 AI 解讀」即可使用！</p>
-          <p>若剛好遇到伺服器休眠，也隨時可以使用「一鍵複製完整 Prompt」貼到外部免費 AI 解讀。</p>
+          <strong>✦ 目前已連線至開發者本機 AI 推論伺服器</strong>
+          <p>此連線由開發者本機微調模型（Gemma 3 12B）即時提供免 Key 解讀，您不需設定或申請任何 API Key，直接點擊「站內 AI 解讀」即可體驗。</p>
+          <p>若遇到本機伺服器離線，亦可隨時使用「一鍵複製完整 Prompt」貼至外部 AI 進行解讀。</p>
         </div>
 
         <!-- Local RTX 3060 Ollama Engine Switcher (Shown ONLY on Owner's Local Server) -->
@@ -1006,7 +1002,7 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./oracle_engine.js?v=20261228v55"></script>
-  <script src="./app.js?v=20261228v55"></script>
+  <script src="./oracle_engine.js?v=20261228v56"></script>
+  <script src="./app.js?v=20261228v56"></script>
 </body>
 </html>
