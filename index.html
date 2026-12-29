@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saki's Oracle Crossroad｜東西方神諭合參</title>
+  <title>Saki's Oracle Crossroad｜東西方神諭問事旅程</title>
   <link rel="icon" type="image/jpeg" href="./logo-pear.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261225v23" />
+  <link rel="stylesheet" href="./styles.css?v=20261228v51" />
 </head>
 <body>
   <div class="wallpaper-bg" aria-hidden="true"></div>
@@ -22,12 +22,13 @@
         </span>
         <div>
           <h1 class="brand-title">Saki's Oracle Crossroad</h1>
-          <p class="brand-sub" id="brandSub">東西方神諭合參，為你指點迷津。</p>
+          <p class="brand-sub" id="brandSub">一趟可以隨時停下來的東西方問事旅程。</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="btnResetAll" class="pill pill-sm" title="回到首頁">首頁</button>
-        <button type="button" id="btnApiSettings" class="pill pill-sm" title="設定 Gemini API Key">
+        <button type="button" id="btnOpenAbout" class="pill pill-sm" title="關於本站｜水梨講古">關於本站</button>
+        <button type="button" id="btnApiSettings" class="pill pill-sm" title="設定 Gemini API Key 或本機模型">
           <span class="status-dot" id="apiStatusDot"></span>
           <span id="apiStatusLabel">API 設定</span>
         </button>
@@ -40,112 +41,90 @@
 
   <main class="page-wrap">
     <!-- ========================================================= -->
-    <!-- VIEW 0: EDITORIAL THREE-PORTAL LANDING HOME PAGE          -->
+    <!-- VIEW 0: TWO-ORIGIN PROGRESSIVE JOURNEY HOME PAGE          -->
     <!-- ========================================================= -->
     <section id="homeView" class="home-portal-view">
       <div class="home-hero">
         <span class="home-kicker">✦ 東西方神諭交會之處 ✦</span>
-        <h2 class="home-title">請選擇今日的問事方式</h2>
-        <p class="home-lead">挑選最適合此刻心境的占卜路徑，點擊卡片即可進入設定問題並開始洗牌抽牌。</p>
+        <h2 class="home-title">一趟可以隨時停下來的問事旅程</h2>
+        <p class="home-lead">
+          心裡帶著一件事進來，不用先研究有幾種占法——只要先選第一步：想先搖一支淺草觀音籤，還是先抽一副塔羅／雷諾曼。每一步都是完整的收穫，想多一個角度再往下加，最後也能請七王爺或霞海月老壓軸定調。
+        </p>
       </div>
 
-      <div class="portal-grid" id="homePortalGrid">
-        <!-- Portal 1: Pure Tarot & Lenormand -->
-        <button type="button" class="portal-card portal-pure" data-home-channel="pure">
+      <!-- Two Serene Starting Portals -->
+      <div class="portal-grid portal-grid-two" id="homePortalGrid">
+        <!-- Origin 1 (Left): Western Tarot & Lenormand -->
+        <button type="button" class="portal-card portal-pure" data-journey-start="western">
           <div class="portal-art-frame">
-            <img src="./home-pure.svg" alt="塔羅・雷諾曼獨占插圖" class="portal-art-img" />
-            <span class="portal-badge">✦ 西方牌陣</span>
+            <img src="./home-pure.svg" alt="西方塔羅與雷諾曼牌陣插圖" class="portal-art-img" />
+            <span class="portal-badge">✦ 起點一・西方牌陣</span>
           </div>
           <div class="portal-body">
-            <h3 class="portal-name">塔羅・雷諾曼獨占</h3>
+            <h3 class="portal-name">抽一副塔羅・雷諾曼</h3>
             <p class="portal-desc">
-              透過 78 張塔羅牌或 36 張雷諾曼牌陣，從現況、內在盲點與事件脈絡切入，快速釐清眼前方向與行動建議。
+              在 78 張塔羅牌或 36 張雷諾曼之間挑選，支援輕量 1 張快占、日常占卜與 3／5／7／9 張深度牌陣，細膩拆解盲點與行動步驟。
             </p>
             <div class="portal-tags">
-              <span>日常迷惘</span>
-              <span>職場決策</span>
-              <span>感情梳理</span>
+              <span>今日運勢</span>
+              <span>感情心態</span>
+              <span>工作抉擇</span>
+              <span>釐清盲點</span>
             </div>
-            <span class="portal-cta">進入純牌陣占卜 →</span>
+            <span class="portal-cta">先抽塔羅／雷諾曼 →</span>
           </div>
         </button>
 
-        <!-- Portal 2: Seven Kings Fusion -->
-        <button type="button" class="portal-card portal-fusion" data-home-channel="fusion">
+        <!-- Origin 2 (Right): In-Site Senso-ji Kannon Omikuji -->
+        <button type="button" class="portal-card portal-sensoji" data-journey-start="sensoji">
           <div class="portal-art-frame">
-            <img src="./home-fusion.svg" alt="七王爺靈籤合參插圖" class="portal-art-img" />
-            <span class="portal-badge badge-fusion">✦ 東港鎮海宮</span>
+            <img src="./home-sensoji.svg" alt="淺草寺觀音一百籤插圖" class="portal-art-img" />
+            <span class="portal-badge badge-sensoji">✦ 起點二・站內搖籤筒</span>
           </div>
           <div class="portal-body">
-            <h3 class="portal-name">七王爺靈籤合參</h3>
+            <h3 class="portal-name">搖一支淺草觀音籤</h3>
             <p class="portal-desc">
-              先於站內洗牌抽牌暫存，再親赴東港鎮海宮官網向七王爺求取六十甲子靈籤，由東西方神諭交叉比對時機與策略。
+              寫下心裡掛念的問題即可在站內搖籤，收錄東京淺草寺觀音一百籤（保留 30% 凶籤）、五言漢詩與逐項批註，隨時都能靜心求取指引。
             </p>
             <div class="portal-tags">
-              <span>重大抉擇</span>
-              <span>求職轉職</span>
-              <span>運勢走向</span>
+              <span>願望成不成</span>
+              <span>工作／考運</span>
+              <span>等待的人</span>
+              <span>搬家／旅行</span>
             </div>
-            <span class="portal-cta cta-fusion">進入七王爺合參 →</span>
-          </div>
-        </button>
-
-        <!-- Portal 3: Xiahai Yue Lao Fusion -->
-        <button type="button" class="portal-card portal-yuelao" data-home-channel="yuelao">
-          <div class="portal-art-frame">
-            <img src="./home-yuelao.svg" alt="霞海月老姻緣合參插圖" class="portal-art-img" />
-            <span class="portal-badge badge-yuelao">✦ 台北霞海城隍廟</span>
-          </div>
-          <div class="portal-body">
-            <h3 class="portal-name">霞海月老姻緣合參</h3>
-            <p class="portal-desc">
-              專為感情與緣分打造的合參通道，結合站內牌陣與《你的在線月老》百首靈籤，細膩解析雙方心態與桃花時機。
-            </p>
-            <div class="portal-tags">
-              <span>單身求緣</span>
-              <span>曖昧升溫</span>
-              <span>復合解惑</span>
-            </div>
-            <span class="portal-cta cta-yuelao">進入霞海月老合參 →</span>
+            <span class="portal-cta cta-sensoji">先搖淺草觀音籤 →</span>
           </div>
         </button>
       </div>
+
+      <!-- Subtle Journey Roadmap Hint -->
+      <p class="home-journey-footnote">
+        ✦ 隨時都能停下來：算完第一步就可以結束；如果想再多看一個角度，可以接著加抽另一邊對照，最後也能請<strong>七王爺</strong>或<strong>霞海月老</strong>幫你做總結。
+      </p>
 
       <div id="homeResumeRow" class="home-resume-row hidden">
-        <button type="button" id="btnHomeResumeRitual" class="pill">回到剛剛已抽好的牌陣 →</button>
+        <button type="button" id="btnHomeResumeRitual" class="pill">回到剛剛進行中的問事旅程 →</button>
       </div>
     </section>
 
-    <!-- Refined Editorial Three-Channel Navigation Bar (Shown in Setup & Ritual) -->
-    <nav class="channel-nav hidden" id="channelSelector" role="tablist" aria-label="占卜渠道切換">
-      <button type="button" class="channel-tab active" data-channel="pure" role="tab" aria-selected="true">
-        <span class="tab-ornament">✦</span>
-        <span>塔羅・雷諾曼獨占</span>
-      </button>
-      <span class="channel-divider" aria-hidden="true">·</span>
-      <button type="button" class="channel-tab" data-channel="fusion" role="tab" aria-selected="false">
-        <span class="tab-ornament">✦</span>
-        <span>七王爺靈籤合參</span>
-      </button>
-      <span class="channel-divider" aria-hidden="true">·</span>
-      <button type="button" class="channel-tab" data-channel="yuelao" role="tab" aria-selected="false">
-        <span class="tab-ornament">✦</span>
-        <span>霞海月老姻緣合參</span>
-      </button>
+    <!-- ========================================================= -->
+    <!-- LIVING JOURNEY PROGRESS STEPPER (Shown inside a Journey)  -->
+    <!-- ========================================================= -->
+    <nav class="journey-stepper hidden" id="journeyStepper" aria-label="問事旅程進度">
+      <div class="journey-steps-track" id="journeyStepsTrack"></div>
+      <button type="button" id="btnJourneyRestart" class="pill pill-sm">重新開始</button>
     </nav>
-    <p class="channel-subtitle hidden" id="channelSubtitle">靜心洗牌與切牌，專注牌陣脈絡為你梳理當下狀態與行動方向。</p>
 
     <!-- Restored Session Notice -->
     <div id="restoredBanner" class="notice-bar hidden">
-      <span id="restoredBannerText">已自動還原稍早暫存的問題與牌陣，您可以直接檢視牌面或啟動 AI 解讀。</span>
+      <span id="restoredBannerText">已自動還原稍早暫存的問事旅程紀錄，您可以直接繼續下一步或輸入神明籤號查看總解讀。</span>
       <button type="button" id="btnDismissBanner" class="text-link">關閉</button>
     </div>
 
     <!-- ========================================================= -->
-    <!-- VIEW 1: ORIGINAL TWO-ZONE RITUAL SETUP                    -->
+    <!-- VIEW 1: WESTERN SPREAD CONFIGURATION                      -->
     <!-- ========================================================= -->
     <section id="setupView" class="mucha-frame-shell hidden">
-      <!-- Sage Green Botanical Vine Corner Ornaments -->
       <svg class="vine-corner tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M4 60 C6 28 24 8 60 4" stroke="#C7AF83" stroke-width="1.2"/>
         <path d="M12 52 C14 30 28 16 52 12" stroke="#879881" stroke-width="1.1"/>
@@ -174,22 +153,9 @@
       </svg>
 
       <div class="form-canvas">
-        <!-- Fusion Channel Flow Strip (Shown ONLY in Seven Kings Fusion Channel) -->
-        <div id="fusionFlowStrip" class="fusion-flow-strip hidden">
-          <span>① 站內洗牌抽牌</span>
-          <span class="sep">→</span>
-          <span>② 另開分頁前往東港鎮海宮求籤</span>
-          <span class="sep">→</span>
-          <span>③ 帶回 1～60 籤號 AI 雙軌合參</span>
-        </div>
-
-        <!-- Yue Lao Channel Flow Strip (Shown ONLY in Xiahai Temple Yue Lao Channel) -->
-        <div id="yuelaoFlowStrip" class="fusion-flow-strip yuelao-flow-strip hidden">
-          <span>① 站內洗牌抽牌</span>
-          <span class="sep">→</span>
-          <span>② 前往霞海城隍廟《你的在線月老》求籤</span>
-          <span class="sep">→</span>
-          <span>③ 帶回 1～100 籤號 AI 姻緣合參</span>
+        <!-- Shown when adding Western Spread as Step 2 after Senso-ji -->
+        <div id="setupJourneyPriorBanner" class="fusion-flow-strip sensoji-prior-strip hidden">
+          <span id="setupPriorText">✦ 已保留第 1 站淺草觀音籤，請挑選要加抽的西方牌組與張數（推薦輕量 1 張塔羅或 3 張牌陣）</span>
         </div>
 
         <!-- Two-Column Balanced Configuration -->
@@ -221,14 +187,14 @@
               </div>
             </div>
 
-            <div class="field-block">
+            <div class="field-block" id="significatorFieldBlock">
               <span class="field-label">指示牌（核心定錨）</span>
               <div class="pill-group" id="significatorModeSelector">
                 <button type="button" class="pill active" data-sig-mode="auto">系統抽定</button>
                 <button type="button" class="pill" data-sig-mode="custom">自己挑一張</button>
                 <button type="button" class="pill" data-sig-mode="none">不使用</button>
               </div>
-              <p id="significatorAutoHint" class="sig-meaning">開始抽牌時，將由系統自動為你抽出一張核心指示牌。</p>
+              <p id="significatorAutoHint" class="sig-meaning">開始抽牌時，將由系統自動為你抽出一張核心指示牌（1 張快占模式自動省略）。</p>
               <div id="significatorPickerWrap" class="sig-picker hidden">
                 <select id="significatorSelect" class="elegant-select"></select>
                 <p id="significatorMeaning" class="sig-meaning"></p>
@@ -241,6 +207,7 @@
             <div class="field-block">
               <span class="field-label">占卜主題</span>
               <div class="pill-group" id="categorySelector">
+                <button type="button" class="pill pill-daily" data-category="日常占卜">✦ 日常占卜</button>
                 <button type="button" class="pill" data-category="感情關係">感情關係</button>
                 <button type="button" class="pill" data-category="前任／復合">前任／復合</button>
                 <button type="button" class="pill active" data-category="現職卡關">現職卡關</button>
@@ -257,6 +224,7 @@
             <div class="field-block">
               <span class="field-label">觀察期間</span>
               <div class="pill-group" id="timeframeSelector">
+                <button type="button" class="pill" data-timeframe="今日指引">今日指引</button>
                 <button type="button" class="pill" data-timeframe="7 天內">7 天內</button>
                 <button type="button" class="pill" data-timeframe="14 天內">14 天內</button>
                 <button type="button" class="pill active" data-timeframe="1 個月內">1 個月內</button>
@@ -272,7 +240,7 @@
           <div class="field-label-row">
             <label for="questionInput" class="field-label">問事與現況（可補充一兩句背景，AI 解讀更準確）</label>
             <div class="question-tools">
-              <button type="button" id="btnRefineQuestion" class="pill pill-sm refine-btn" title="把簡短問題自動補全成更好解讀的問句">✨ 幫我細化問題</button>
+              <button type="button" id="btnRefineQuestion" class="pill pill-sm refine-btn" title="把簡短問題自動補全成更好解讀的問句">✦ 幫我細化問題</button>
               <button type="button" id="btnQuestionHelp" class="help-circle" aria-label="提問小提示" title="提問小提示">?</button>
             </div>
           </div>
@@ -280,11 +248,12 @@
           <div id="questionHelpBox" class="help-popover hidden">
             <p class="help-title">怎麼問，AI 解牌與合參會更準？</p>
             <ul>
-              <li>除了問「什麼時候／會不會」，多補一句<strong>目前現況</strong>（例如：已投履歷、剛面試完、正在猶豫離職），解讀會更貼合現實。</li>
-              <li>若只有短短一句（像「我什麼時候有工作」），可按右上角「<strong>✨ 幫我細化問題</strong>」一鍵補齊提問角度。</li>
+              <li>若是<strong>日常占卜</strong>，可以直接留空或問「今天最需要留意的事情與提醒是什麼？」搭配 1 張塔羅快占。</li>
+              <li>若問具體抉擇，多補一句<strong>目前現況</strong>（例如：已投履歷、剛面試完、正在猶豫離職），解讀會更貼合現實。</li>
             </ul>
             <div class="quick-examples">
               <span>點選套用範例：</span>
+              <button type="button" class="example-link" data-example="今天的整體能量狀態、最值得把握的機會，以及需要注意避免的小地雷是什麼？">今日日常指引</button>
               <button type="button" class="example-link" data-example="目前正在求職中，接下來一個月找到合適工作的機會與關鍵突破點是什麼？">求職突破</button>
               <button type="button" class="example-link" data-example="我正在猶豫是否要轉職，現階段適合直接行動還是先累積籌碼？">轉職評估</button>
               <button type="button" class="example-link" data-example="我與對方目前的關係盲點與接下來的互動方向建議是什麼？">感情走向</button>
@@ -294,9 +263,9 @@
           <textarea
             id="questionInput"
             class="question-box"
-            rows="4"
+            rows="3"
             maxlength="200"
-            placeholder="靜下心來，寫下此刻最想請示的問題與簡短現況……"
+            placeholder="靜下心來，寫下此刻最想請示的問題與簡短現況（日常占卜亦可直接留空）……"
           ></textarea>
           <div class="char-counter"><span id="charCount">0</span> / 200</div>
         </div>
@@ -306,13 +275,13 @@
           <button type="button" id="btnBeginRitual" class="btn-primary-rect">開始抽牌</button>
           <button type="button" id="btnClearForm" class="pill">重設欄位</button>
           <button type="button" id="btnBackToHome" class="pill">← 返回主頁</button>
-          <button type="button" id="btnResumeRitual" class="pill hidden">回到已抽牌陣 →</button>
+          <button type="button" id="btnResumeRitual" class="pill hidden">回到進行中旅程 →</button>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: RITUAL BOARD + SEVEN KINGS FUSION + AI READING     -->
+    <!-- VIEW 2: PROGRESSIVE JOURNEY WORKSPACE                     -->
     <!-- ========================================================= -->
     <section id="ritualView" class="ritual-flow hidden">
       <!-- Context Summary Bar -->
@@ -322,20 +291,131 @@
           <p class="summary-question" id="summaryQuestion"></p>
         </div>
         <div class="summary-actions">
-          <button type="button" id="btnBackToForm" class="pill pill-sm">← 返回修改設定</button>
+          <button type="button" id="btnEditQuestionInline" class="pill pill-sm">修改問題</button>
+          <button type="button" id="btnBackToForm" class="pill pill-sm">← 修改牌陣設定</button>
         </div>
       </div>
 
-      <!-- Interactive Shuffle / Cut / Pick / Flip Stage -->
-      <div class="paper-card">
+      <!-- Inline Quick Question Editor (especially convenient when starting from Senso-ji) -->
+      <div id="inlineQuestionEditor" class="paper-card inline-q-editor hidden">
+        <div class="field-block">
+          <div class="field-label-row">
+            <label for="inlineQuestionInput" class="field-label">調整此刻心裡想問的事與主題</label>
+            <div class="pill-group" id="inlineCategoryQuick">
+              <button type="button" class="pill pill-sm" data-cat="日常占卜">✦ 日常占卜</button>
+              <button type="button" class="pill pill-sm" data-cat="感情關係">感情</button>
+              <button type="button" class="pill pill-sm" data-cat="求職面試">工作</button>
+              <button type="button" class="pill pill-sm" data-cat="整體走向">整體</button>
+            </div>
+          </div>
+          <div class="inline-q-row">
+            <input type="text" id="inlineQuestionInput" class="elegant-input" maxlength="200" placeholder="寫下心裡掛念的事（留空將依主題整體解讀）……" />
+            <button type="button" id="btnSaveInlineQuestion" class="btn-primary-rect btn-sm">套用</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Archived Earlier Journey Readings (Collapsible Scroll History) -->
+      <div id="journeyHistoryWrap" class="journey-history-wrap hidden"></div>
+
+      <!-- ======================================================= -->
+      <!-- MODULE A: IN-SITE SENSO-JI OMIKUJI SHAKER & SLIP        -->
+      <!-- ======================================================= -->
+      <div id="sensojiStagePanel" class="paper-card sensoji-card hidden">
         <div class="card-head">
           <div>
-            <span class="kicker">❧ 步驟一・洗牌與抽牌儀式</span>
+            <span class="kicker sensoji-kicker" id="sensojiStepKicker">❧ 東京淺草寺・觀音一百籤</span>
+            <h2 class="section-heading" id="sensojiStepHeading">靜心搖動籤筒，抽出屬於此刻的觀音籤</h2>
+          </div>
+          <div class="head-controls">
+            <button type="button" id="btnReshakeSensoji" class="pill pill-sm hidden">重新搖一支</button>
+          </div>
+        </div>
+
+        <!-- Before Draw: Pure Question Input (No Topic Picker) + Interactive Bamboo Cylinder Shaker -->
+        <div id="sensojiIdleBox" class="sensoji-shaker-stage">
+          <div id="sensojiQuestionWrap" class="sensoji-question-wrap">
+            <label for="sensojiQuestionInput" class="field-label">心裡想向淺草觀音請示的問題（直接寫下即可，留空則看此刻整體提醒）</label>
+            <textarea
+              id="sensojiQuestionInput"
+              class="question-box sensoji-q-box"
+              rows="2"
+              maxlength="200"
+              placeholder="例如：工作該不該換？感情還要不要等？或是今天有什麼需要留意的提醒……"
+            ></textarea>
+          </div>
+
+          <div class="sensoji-shaker-visual" id="sensojiCylinderVisual" role="button" tabindex="0" aria-label="點擊搖動淺草寺籤筒">
+            <div class="omikuji-cylinder">
+              <div class="omikuji-sticks">
+                <span class="stick s1"></span>
+                <span class="stick s2"></span>
+                <span class="stick s3"></span>
+              </div>
+              <div class="omikuji-body">
+                <span class="omikuji-seal">觀音百籤</span>
+              </div>
+            </div>
+          </div>
+          <p class="sensoji-shaker-hint" id="sensojiShakerStatus">
+            心裡想著這件事，點擊籤筒或下方按鈕搖出一支籤。
+          </p>
+          <div class="sensoji-shaker-actions">
+            <button type="button" id="btnShakeSensoji" class="btn-sensoji-rect">搖動籤筒求籤</button>
+          </div>
+        </div>
+
+        <!-- After Draw: Traditional Washi Senso-ji Omikuji Slip -->
+        <div id="sensojiSlipBox" class="sensoji-slip-wrap hidden">
+          <div class="sensoji-washi-slip" id="sensojiWashiSlip">
+            <div class="sensoji-slip-header">
+              <div class="sensoji-slip-title-group">
+                <span class="sensoji-temple-mark">東京淺草寺・觀音百籤</span>
+                <strong class="sensoji-lot-num" id="sensojiSlipNum">第 1 番</strong>
+              </div>
+              <span class="sensoji-fortune-badge" id="sensojiSlipFortune">大吉</span>
+            </div>
+
+            <div class="sensoji-reading-order-tip">
+              讀籤順序：先看四句五言詩描繪的畫面，再看各項批註，吉凶放最後。
+            </div>
+
+            <blockquote class="sensoji-poem-box" id="sensojiSlipPoem"></blockquote>
+            <p class="sensoji-explain-text" id="sensojiSlipExplain"></p>
+
+            <div class="sensoji-items-grid" id="sensojiItemsGrid"></div>
+            <p class="sensoji-note-box hidden" id="sensojiSlipNote"></p>
+
+            <!-- Authentic Senso-ji Bad-Luck Ritual ("Tie to the Sacred Tree") -->
+            <div id="sensojiBadLuckBox" class="sensoji-ritual-box hidden">
+              <div class="sensoji-ritual-copy">
+                <strong>抽到凶，不是你做錯了什麼</strong>
+                <p>淺草寺保留最古老的百籤比例，100 支裡有 30 支是凶——它多半在提醒別硬撐、放慢腳步、把該謹慎的地方再看一次。在日本，抽到凶籤會把籤紙綁在結籤架或神木上，把沉重交給觀音承擔。</p>
+              </div>
+              <button type="button" id="btnTieSensoji" class="btn-sensoji-tie">
+                ✦ 將籤詩綁在神木上（留煞化厄）
+              </button>
+            </div>
+          </div>
+
+          <details class="sensoji-guide-drawer">
+            <summary>怎麼讀懂一支淺草觀音籤？（小指南）</summary>
+            <p>先別急著看吉凶，先讀那首五言詩：詩通常在描繪一個季節或畫面（枯木待春、浮雲遮月、船靠岸）。詩告訴你現在是什麼季節，底下的逐項批註告訴你在這個季節裡該做什麼。兩邊合起來讀，往往比單一個吉或凶溫柔、清醒得多。</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- MODULE B: WESTERN SHUFFLE / CUT / PICK / FLIP STAGE     -->
+      <!-- ======================================================= -->
+      <div id="westernRitualCard" class="paper-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker" id="westernStepKicker">❧ 西方牌陣・洗牌與抽牌儀式</span>
             <h2 class="section-heading" id="ritualStatusText">請點擊牌疊開始洗牌</h2>
           </div>
           <div class="head-controls">
             <button type="button" id="btnStartShuffle" class="btn-primary-rect btn-sm">開始洗牌</button>
-            <button type="button" id="btnQuickDraw" class="pill pill-sm">快速抽牌</button>
           </div>
         </div>
 
@@ -404,6 +484,9 @@
             <span class="meta-chip" id="cutMetaBadge">切牌點：第 39 張</span>
           </div>
           <div class="fan-board" id="fanGrid" role="group" aria-label="攤牌選牌區"></div>
+          <div class="picking-quick-row">
+            <button type="button" id="btnQuickDraw" class="pill pill-sm">✦ 系統隨機抽牌</button>
+          </div>
         </div>
 
         <!-- Phase: DONE -->
@@ -453,141 +536,61 @@
         </div>
       </div>
 
-      <!-- Step 2: Seven Kings Official Website Guide -->
-      <div id="step2Panel" class="paper-card temple-card hidden">
+      <!-- ======================================================= -->
+      <!-- MODULE C: FINAL OPTIONAL TAIWAN TEMPLE PANEL            -->
+      <!-- ======================================================= -->
+      <div id="templeJourneyPanel" class="paper-card temple-card hidden">
         <div class="card-head">
           <div>
-            <span class="kicker temple-kicker">❧ 步驟二・東港鎮海宮求籤（選填）</span>
-            <h2 class="section-heading">親赴官網向七王爺求取靈籤，進行東西方合參</h2>
+            <span class="kicker temple-kicker" id="templeJourneyKicker">❧ 壓軸終點・請台灣神明給最後定見</span>
+            <h2 class="section-heading" id="templeJourneyHeading">選擇想請示的台灣廟宇，帶回籤號看總解讀</h2>
           </div>
-          <span class="saved-badge">✓ 牌陣已自動暫存，安心切換分頁</span>
-        </div>
-
-        <div class="temple-layout">
-          <div class="temple-desc">
-            <p>由您親自前往東港鎮海宮官網向七王爺稟報並擲得聖筊，再帶回籤號至下方與牌陣交叉解讀：</p>
-            <ol class="temple-olist">
-              <li>心中默念<strong>姓名、生辰、住址</strong>與剛才寫下的問題（一事一籤）。</li>
-              <li>點擊官網線上求籤籤筒，擲筊確認<strong>聖筊</strong>後記下籤號（第 1～60 籤）。</li>
-              <li>回到本頁面於步驟三選擇籤號，即可啟動雙軌合參解讀。</li>
-            </ol>
-          </div>
-          <div class="temple-cta-col">
-            <a
-              id="templeOfficialLink"
-              href="https://www.8327777.org.tw/index.php"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-temple-rect"
-            >
-              前往東港鎮海宮官網求籤 ↗
-            </a>
-            <a
-              id="templeLotsListLink"
-              href="https://www.8327777.org.tw/?act=menuinfo&ml_id=20260202001&cmd=list"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="subtle-ext-link"
-            >
-              查看六十甲子籤詩總覽 ↗
-            </a>
+          <div class="head-controls">
+            <span class="saved-badge">✓ 前面旅程已自動暫存，安心切換分頁</span>
+            <button type="button" id="btnCloseTempleStage" class="pill pill-sm">先不問廟宇</button>
           </div>
         </div>
-      </div>
 
-      <!-- Step 2B: Xiahai City God Temple Yue Lao Guide -->
-      <div id="step2YueLaoPanel" class="paper-card yuelao-card hidden">
-        <div class="card-head">
-          <div>
-            <span class="kicker yuelao-kicker">❧ 步驟二・台北霞海城隍廟《你的在線月老》（選填）</span>
-            <h2 class="section-heading">親赴官方線上月老求取姻緣籤，與牌陣交叉合參</h2>
-          </div>
-          <span class="saved-badge">✓ 牌陣已自動暫存，安心切換分頁</span>
+        <!-- Deity Switcher: Seven Kings vs Xiahai Yue Lao -->
+        <div class="deity-switch-row" id="deitySwitchRow">
+          <button type="button" class="deity-choice-btn active" data-deity="fusion">
+            <strong>✦ 東港鎮海宮・七王爺（1～60 籤）</strong>
+            <span>適合人生大事、求職轉職、時機走向與全局決策</span>
+          </button>
+          <button type="button" class="deity-choice-btn" data-deity="yuelao">
+            <strong>✦ 台北霞海城隍廟・月老（1～100 籤）</strong>
+            <span>適合單身求緣、曖昧升溫、感情卡關與復合解惑</span>
+          </button>
         </div>
 
-        <div class="temple-layout">
-          <div class="temple-desc">
-            <p>由你親自前往台北霞海城隍廟授權的《你的在線月老》誠心參拜擲筊，記下求得的籤號（第 1～100 籤）帶回下方合參：</p>
-            <ol class="temple-olist">
-              <li>進入網站後，誠心向霞海月老報上<strong>姓名、生日、現居地</strong>並選擇感情狀態。</li>
-              <li>專注心中的感情問題完成線上擲筊求籤，記下月老賜予的<strong>籤號（第 1～100 籤）</strong>。</li>
-              <li>回到本頁步驟三輸入或選擇籤號，系統會自動帶出完整雷雨師百首籤詩，啟動東西方姻緣合參！</li>
-            </ol>
-          </div>
-          <div class="temple-cta-col">
-            <a
-              id="yuelaoOfficialLink"
-              href="https://godoflove.cc/xiahai/start/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-yuelao-rect"
-            >
-              前往霞海城隍廟月老求籤 ↗
-            </a>
-            <a
-              id="yuelaoLotsListLink"
-              href="https://folk.tw/systems/guandi_lingqian/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="subtle-ext-link"
-            >
-              查看百首靈籤總覽 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Step 3: Select Lot (Fusion / Yue Lao Channel), Switch Tone & Interpret -->
-      <div id="step3Panel" class="paper-card hidden">
-        <div class="card-head">
-          <div>
-            <span class="kicker" id="step3Kicker">❧ 步驟三・帶回籤號與合參解讀</span>
-            <h2 class="section-heading" id="step3Heading">選擇七王爺籤號，啟動東西方雙軌合參</h2>
-          </div>
-          <span class="mode-text" id="modeIndicator">目前模式：東西方雙軌合參</span>
-        </div>
-
-        <!-- Inline AI Persona & Reading Depth Panel (Step 3 Only) -->
-        <div class="inline-tone-bar">
-          <div class="field-block">
-            <span class="tone-bar-label">AI 解讀師角色語氣（可隨時切換重解）：</span>
-            <div class="persona-grid" id="inlinePersonaSelector">
-              <button type="button" class="persona-card active" data-persona="gentle">
-                <span class="persona-name">溫柔療癒占卜師</span>
-                <span class="persona-desc">陪你接納自己、溫柔但有原則，先理解情緒再一起找回內在力量</span>
-              </button>
-              <button type="button" class="persona-card" data-persona="humorous">
-                <span class="persona-name">直白幽默解籤人</span>
-                <span class="persona-desc">嘴賤但超有義氣的麻吉，荒謬比喻＋生活吐槽，陪你笑著面對現實</span>
-              </button>
-              <button type="button" class="persona-card" data-persona="sharp">
-                <span class="persona-name">毒舌直白清醒派</span>
-                <span class="persona-desc">克制強勢不搞笑、一針見血拆穿自我欺騙，逼你正視現實與行動</span>
-              </button>
-              <button type="button" class="persona-card" data-persona="strategic">
-                <span class="persona-name">冷靜策略顧問</span>
-                <span class="persona-desc">整理局勢、區分事實與假設、評估風險代價與可追蹤的決策方案</span>
-              </button>
+        <!-- Seven Kings Official Guide + Input -->
+        <div id="templeSevenKingsBox">
+          <div class="temple-layout">
+            <div class="temple-desc">
+              <p>請親自前往東港鎮海宮官網向七王爺稟報並擲得聖筊，回來填入籤號，系統會把前面抽過的牌與籤一起整合做總解讀：</p>
+              <ol class="temple-olist">
+                <li>心中默念<strong>姓名、生辰、住址</strong>與同一個問題（一事一籤）。</li>
+                <li>點擊官網求籤筒，擲出<strong>聖筊</strong>後記下籤號（第 1～60 籤）。</li>
+                <li>回到本頁填入籤號，點擊下方按鈕產生<strong>壓軸總解讀</strong>。</li>
+              </ol>
+            </div>
+            <div class="temple-cta-col">
+              <a id="templeOfficialLink" href="https://www.8327777.org.tw/index.php" target="_blank" rel="noopener noreferrer" class="btn-temple-rect">
+                前往東港鎮海宮官網求籤 ↗
+              </a>
+              <a id="templeLotsListLink" href="https://www.8327777.org.tw/?act=menuinfo&ml_id=20260202001&cmd=list" target="_blank" rel="noopener noreferrer" class="subtle-ext-link">
+                查看六十甲子籤詩總覽 ↗
+              </a>
             </div>
           </div>
-          <div class="inline-bar-group">
-            <span class="tone-bar-label">AI 解讀篇幅：</span>
-            <div class="pill-group" id="inlineDepthSelector">
-              <button type="button" class="pill pill-sm" data-depth="brief">簡述版（快速看重點）</button>
-              <button type="button" class="pill pill-sm active" data-depth="detailed">詳細版（深度完整解析）</button>
-            </div>
-          </div>
-        </div>
 
-        <!-- Seven Kings Lot Input Block (Shown ONLY in Fusion Channel) -->
-        <div id="fusionLotBlock">
           <div class="lot-input-row">
             <div class="lot-num-col">
               <label for="lotNumberQuick" class="field-label">輸入籤號 (1~60)</label>
               <input type="number" id="lotNumberQuick" class="elegant-input" min="1" max="60" placeholder="例：18" />
             </div>
             <div class="lot-sel-col">
-              <label for="lotSelect" class="field-label">選擇向七王爺求得的六十甲子籤</label>
+              <label for="lotSelect" class="field-label">或從清單選擇六十甲子籤</label>
               <select id="lotSelect" class="elegant-select">
                 <option value="">-- 請選擇七王爺賜予的籤號 (1~60) --</option>
               </select>
@@ -595,7 +598,6 @@
             <button type="button" id="btnClearLot" class="pill pill-sm hidden">清除籤號</button>
           </div>
 
-          <!-- Traditional Temple Slip Preview -->
           <div id="lotPreviewCard" class="lot-slip hidden">
             <div class="lot-slip-top">
               <div class="lot-slip-left">
@@ -610,15 +612,34 @@
           </div>
         </div>
 
-        <!-- Yue Lao Lot Input Block (1~100 Classical Lots — Shown ONLY in Yue Lao Channel) -->
-        <div id="yuelaoLotBlock" class="hidden">
+        <!-- Xiahai Yue Lao Official Guide + Input -->
+        <div id="templeYueLaoBox" class="hidden">
+          <div class="temple-layout">
+            <div class="temple-desc">
+              <p>請親自前往台北霞海城隍廟授權的《你的在線月老》誠心參拜擲筊，記下求得的籤號（第 1～100 籤）帶回下方產生壓軸總解讀：</p>
+              <ol class="temple-olist">
+                <li>進入網站後，誠心向霞海月老報上<strong>姓名、生日、現居地</strong>並選擇感情狀態。</li>
+                <li>專注同一個感情問題完成擲筊求籤，記下月老賜予的<strong>籤號（第 1～100 籤）</strong>。</li>
+                <li>回到本頁輸入籤號，系統自動帶出完整百首籤詩，整合前面所有結果收官！</li>
+              </ol>
+            </div>
+            <div class="temple-cta-col">
+              <a id="yuelaoOfficialLink" href="https://godoflove.cc/xiahai/start/" target="_blank" rel="noopener noreferrer" class="btn-yuelao-rect">
+                前往霞海城隍廟月老求籤 ↗
+              </a>
+              <a id="yuelaoLotsListLink" href="https://folk.tw/systems/guandi_lingqian/" target="_blank" rel="noopener noreferrer" class="subtle-ext-link">
+                查看百首靈籤總覽 ↗
+              </a>
+            </div>
+          </div>
+
           <div class="lot-input-row">
             <div class="lot-num-col">
               <label for="yuelaoLotNumber" class="field-label">輸入籤號 (1~100)</label>
               <input type="number" id="yuelaoLotNumber" class="elegant-input" min="1" max="100" placeholder="例：26" />
             </div>
             <div class="lot-sel-col">
-              <label for="yuelaoLotSelect" class="field-label">選擇向霞海月老求得的靈籤 (1~100)</label>
+              <label for="yuelaoLotSelect" class="field-label">或從清單選擇霞海月老靈籤 (1~100)</label>
               <select id="yuelaoLotSelect" class="elegant-select">
                 <option value="">-- 請選擇月老賜予的籤號 (1~100) --</option>
               </select>
@@ -639,7 +660,6 @@
             </div>
           </div>
 
-          <!-- Romantic Red-Thread Yue Lao Slip Preview -->
           <div id="yuelaoPreviewCard" class="lot-slip yuelao-slip hidden">
             <div class="lot-slip-top">
               <div class="lot-slip-left">
@@ -653,30 +673,62 @@
             <p id="yuelaoSlipStatus" class="lot-slip-meaning"></p>
           </div>
         </div>
-
-        <!-- Interpret Action Buttons (Adapts Cleanly per Channel) -->
-        <div class="interpret-row">
-          <button type="button" id="btnInterpretFusion" class="btn-temple-rect" disabled>
-            啟動東西方合參解讀
-          </button>
-          <button type="button" id="btnInterpretYueLao" class="btn-yuelao-rect hidden" disabled>
-            啟動東西方合參解讀
-          </button>
-          <button type="button" id="btnInterpretPure" class="btn-primary-rect">
-            開始 AI 牌陣解讀
-          </button>
-          <button type="button" id="btnCopyPrompt" class="pill">
-            一鍵複製完整 Prompt
-          </button>
-        </div>
-
-        <details id="promptDrawer" class="prompt-drawer">
-          <summary>檢視目前組裝給 AI 的完整 Prompt</summary>
-          <pre id="promptPreviewCode" class="prompt-pre">展開或點選「一鍵複製完整 Prompt」將顯示完整內容……</pre>
-        </details>
       </div>
 
-      <!-- Step 4: Streaming AI Reading Result + Follow-up Q&A -->
+      <!-- ======================================================= -->
+      <!-- UNIFIED POST-DRAW ACTION HUB (Add More OR Interpret)    -->
+      <!-- ======================================================= -->
+      <div id="step3Panel" class="paper-card hidden">
+        <div class="card-head">
+          <div>
+            <span class="kicker" id="step3Kicker">❧ 下一步・選擇解讀或繼續加抽</span>
+            <h2 class="section-heading" id="step3Heading">現在就能解讀或複製 Prompt，也可以先加抽再合併</h2>
+          </div>
+          <span class="mode-text" id="modeIndicator">目前站點：淺草觀音籤</span>
+        </div>
+
+        <!-- Compact Inline "Want to add another layer first?" Bar (Visible Immediately!) -->
+        <div id="quickAddStrip" class="quick-add-strip hidden">
+          <div class="quick-add-text">
+            <strong id="quickAddTitle">想再多加一個角度一起合參嗎？</strong>
+            <span id="quickAddHint">可先加抽再一次解讀或複製完整 Prompt，不加也沒關係</span>
+          </div>
+          <div class="quick-add-actions" id="quickAddButtons"></div>
+        </div>
+
+        <div class="inline-tone-bar compact-tone-bar">
+          <div class="field-block">
+            <span class="tone-bar-label">AI 解讀師口氣（站內解讀與複製 Prompt 皆套用）：</span>
+            <div class="pill-group" id="inlinePersonaSelector">
+              <button type="button" class="pill pill-sm active" data-persona="gentle">溫柔療癒占卜師</button>
+              <button type="button" class="pill pill-sm" data-persona="humorous">直白幽默解籤人</button>
+              <button type="button" class="pill pill-sm" data-persona="sharp">毒舌直白清醒派</button>
+              <button type="button" class="pill pill-sm" data-persona="strategic">冷靜策略顧問</button>
+            </div>
+            <p id="activePersonaHint" class="persona-one-line">陪你接納自己、溫柔但有原則，先理解情緒再一起找回內在力量。</p>
+          </div>
+          <div class="inline-bar-group">
+            <span class="tone-bar-label">解讀篇幅：</span>
+            <div class="pill-group" id="inlineDepthSelector">
+              <button type="button" class="pill pill-sm" data-depth="brief">簡述版</button>
+              <button type="button" class="pill pill-sm active" data-depth="detailed">詳細版</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="interpret-row interpret-dual-row">
+          <button type="button" id="btnInterpretMain" class="btn-primary-rect">
+            ✦ 站內 AI 解讀
+          </button>
+          <button type="button" id="btnCopyPrompt" class="btn-copy-prompt-rect">
+            ✦ 一鍵複製完整 Prompt（貼外部 AI）
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- STREAMING AI READING RESULT + FOLLOW-UP Q&A             -->
+      <!-- ======================================================= -->
       <div id="resultPanel" class="paper-card result-card hidden">
         <div class="card-head">
           <div>
@@ -691,18 +743,27 @@
             <button type="button" id="btnCopyResult" class="pill pill-sm">複製全文</button>
           </div>
         </div>
+        <div id="resultPersonaTabsWrap" class="result-persona-tabs-wrap hidden">
+          <span class="result-tabs-label">✦ 同一組牌籤・換位解讀師看不同視角</span>
+          <div id="resultPersonaTabs" class="result-persona-tabs" role="tablist" aria-label="切換人格對照同一副牌籤">
+            <button type="button" class="persona-tab-btn" data-tab-persona="gentle" role="tab">溫柔療癒</button>
+            <button type="button" class="persona-tab-btn" data-tab-persona="humorous" role="tab">直白幽默</button>
+            <button type="button" class="persona-tab-btn" data-tab-persona="sharp" role="tab">毒舌清醒</button>
+            <button type="button" class="persona-tab-btn" data-tab-persona="strategic" role="tab">冷靜策略</button>
+          </div>
+        </div>
         <div id="resultError" class="error-banner hidden"></div>
         <article id="resultMarkdown" class="reading-prose"></article>
 
         <!-- Follow-up Conversation Box (Up to 2 Questions) -->
         <div id="followupSection" class="followup-box hidden">
           <div class="followup-head">
-            <span class="field-label" id="followupLabel">延伸追問（針對同一副牌陣可追問 2 題，免重抽牌）</span>
+            <span class="field-label" id="followupLabel">延伸追問（針對目前這組結果可追問 2 題，免重抽）</span>
             <span class="meta-chip" id="followupQuotaBadge">剩餘 2 / 2 題</span>
           </div>
           <div class="followup-chips" id="followupChipsRow">
             <button type="button" class="example-link followup-chip" data-q="我這週最該優先採取的具體第一步是什麼？">這週最優先的一步？</button>
-            <button type="button" class="example-link followup-chip" id="followupChip2" data-q="這組牌陣裡，有沒有我還沒意識到的盲點或轉機線索？">有沒有忽略的盲點或轉機？</button>
+            <button type="button" class="example-link followup-chip" id="followupChip2" data-q="這次結果裡，有沒有我還沒意識到的盲點或轉機線索？">有沒有忽略的盲點或轉機？</button>
             <button type="button" class="example-link followup-chip" data-q="如果我想讓結果往更好的方向發展，最該避免做哪件事？">最該避免做哪件事？</button>
           </div>
           <div id="followupFormWrap" class="followup-form-wrap">
@@ -721,21 +782,35 @@
               <button type="button" id="btnSendFollowup" class="btn-primary-rect btn-sm">送出追問</button>
             </div>
           </div>
-          <p id="followupDoneNote" class="followup-done-note hidden">本次牌陣的 2 次延伸追問已使用完畢；若想再深入新問題，可重新洗牌抽取新牌陣。</p>
+          <p id="followupDoneNote" class="followup-done-note hidden">本站的 2 次延伸追問已使用完畢；若想再看新角度，可往下加抽或開啟新旅程。</p>
           <div id="followupThread" class="followup-thread"></div>
         </div>
       </div>
 
-      <!-- Ceremonial Session Conclusion Bar (Always at Bottom Once Reading Ready) -->
+      <!-- ======================================================= -->
+      <!-- VOLUNTARY NEXT-STEP JOURNEY INVITATION                  -->
+      <!-- ======================================================= -->
+      <div id="journeyNextCard" class="paper-card journey-next-card hidden">
+        <div class="journey-next-head">
+          <span class="kicker" id="journeyNextKicker">❧ 旅程延伸（完全自願，隨時可以停在這裡）</span>
+          <h2 class="section-heading" id="journeyNextTitle">還想多看一個角度嗎？</h2>
+          <p class="journey-next-lead" id="journeyNextLead">
+            到這裡已經是一次完整的占卜，你可以直接離開；如果想繼續往下走，這份結果會完整保留並一起對照解讀：
+          </p>
+        </div>
+        <div class="journey-next-grid" id="journeyNextGrid"></div>
+      </div>
+
+      <!-- Ceremonial Session Conclusion Bar -->
       <div id="ritualClosingBar" class="paper-card closing-card hidden">
         <div class="closing-ornament" aria-hidden="true">── ✦ ──</div>
-        <p class="closing-prompt">若本次問事已獲得清晰方向，可結束本次占卜，或立即開啟下一題。</p>
+        <p class="closing-prompt" id="closingPromptText">若此刻已獲得清晰方向，隨時可以停在這裡結束旅程，或開啟下一個問題。</p>
         <div class="closing-actions">
           <button type="button" id="btnConcludeReading" class="pill closing-btn-end">
-            結束本次占卜
+            停在這裡・結束旅程
           </button>
           <button type="button" id="btnAskNewQuestion" class="btn-primary-rect closing-btn-new">
-            開啟新的占卜
+            開啟新的問事旅程
           </button>
         </div>
       </div>
@@ -749,14 +824,14 @@
         <span class="closed-emblem">
           <img src="./logo-pear.jpg" alt="Saki 水梨徽章" class="brand-avatar-img" />
         </span>
-        <h2 class="closed-title">本次占卜已結束</h2>
+        <h2 class="closed-title">本趟問事旅程已圓滿結束</h2>
         <p class="closed-blessing" id="closedBlessingText">
-          若有進行 AI 解讀與追問，完整內容皆已妥善收錄於「占卜日記」，隨時可回顧覆盤。
+          完整籤詩、牌陣與 AI 解讀紀錄皆已妥善收錄於「占卜日記」，隨時可回顧覆盤。
         </p>
         <div class="closing-ornament" aria-hidden="true">── ✦ ──</div>
         <div class="closing-actions">
           <button type="button" id="btnClosedNewQuestion" class="btn-primary-rect">
-            開啟新的占卜
+            開啟新的問事旅程
           </button>
           <button type="button" id="btnClosedOpenJournal" class="pill">
             回顧占卜日記
@@ -767,9 +842,54 @@
   </main>
 
   <footer class="site-footer">
-    <p>Saki's Oracle Crossroad ・ 東西方神諭合參，為你指點迷津（僅供靜心省思與方向參考）</p>
+    <p>Saki's Oracle Crossroad ・ 一趟可以隨時停下來的東西方問事旅程（僅供靜心省思與方向參考）</p>
     <p class="footer-pear-note">網站若有疑問，請訊息你們的麻吉水梨LINE帳號，水梨會盡快上線回覆/維修( •̀ᴗ•́ )و</p>
   </footer>
+
+  <!-- About Us / Founder Story Modal -->
+  <div id="aboutModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-box modal-wide about-modal-box">
+      <div class="modal-head">
+        <div class="about-modal-title-wrap">
+          <img src="./logo-pear.jpg" alt="水梨頭像" class="about-pear-avatar" />
+          <h3 id="aboutModalTitle">關於本站｜About</h3>
+        </div>
+        <button type="button" id="btnCloseAbout" class="close-x" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-content about-scroll">
+        <article class="about-prose">
+          <h4 class="about-subhead">一個從「想求個籤」開始的奇妙計畫 _(┐「ε:)_</h4>
+          <p>人生總會遇到一些讓人猶豫不決的時刻。工作該怎麼選？感情接下來會如何？眼前的困境又該怎麼面對？每當遇到這些問題，我會透過占卜或求籤詩尋找一些指引，讓自己在迷惘的時候，多一個思考的方向。</p>
+          <p>但每次都要找時間去廟裡求籤，好像也有點麻煩（好吧，我就是有點懶）。</p>
+          <p>於是，一個念頭就這樣誕生了：<strong>既然這麼常想問事，不如我自己做一個網站吧！</strong></p>
+          <p>本站以塔羅牌、雷諾曼牌，以及淺草籤、七王爺與月老等傳統求籤文化為靈感，結合 AI 技術，打造一個方便、有趣且能隨時使用的線上占卜空間。無論是生活、工作、感情，或是那些一時不知道該怎麼辦的小煩惱，都可以在這裡抽張牌、求支籤，聽聽不同角度的解讀。</p>
+          <p>至於七王爺與月老的求籤功能，本站採用外部網站連結，而沒有自己重新架設一套系統。原因很簡單：人家廟方自己做的系統已經很完善，而且我自己也覺得很準了，既然如此，就直接把好用的資源分享給大家吧！沒必要重新架設系統。</p>
+
+          <h4 class="about-subhead">關於占卜 ｡:.ﾟヽ(*´∀`)ﾉﾟ.:｡</h4>
+          <p>本站的塔羅牌與雷諾曼牌面插圖，以及牌陣與籤詩解讀，皆由 AI 協助創作與生成；從牌面象徵、牌卡組合與提問情境出發，提供不同角度的分析與建議。</p>
+          <p>我不希望占卜只是告訴你一個結果，更希望透過牌卡解讀，讓你有機會重新整理思緒，找到自己看待問題的新方向。當然，AI 解讀不代表未來一定會如此發展，請把它當作生活中的參考與自我探索，而不是人生的標準答案。</p>
+          <p>另外，你在這裡輸入的問題、抽到的牌面與淺草籤、占卜日記，以及自行填寫的 API 金鑰，全部都只會保存在你自己的手機或電腦瀏覽器裡，不會回傳留存，連我本人都完全看不到任何紀錄！</p>
+
+          <h4 class="about-subhead">最後，偷偷說一句</h4>
+          <p>這個網站最初只是為了滿足自己的求籤需求，沒想到最後真的把它做出來了。</p>
+          <p>如果真的很好用，請不要吝嗇你的讚美！請大大誇獎我、瘋狂吹捧我水梨！(ﾉ>ω<)ﾉ ♡♡♡</p>
+          <p>祝你每次翻牌、求籤，都能找到一點答案。</p>
+          <div class="about-ps-box">
+            <p class="about-ps-lead"><mark class="reading-highlight">P.S. 目前網站在測試上架階段，暫只開放給水梨親友團使用！</mark></p>
+            <p>如果有親友團以外的人也想體驗，歡迎先跟我說一聲，我再偷偷把網址交給你。</p>
+            <p>畢竟網站還在持續完善中，我還不想這麼早就讓它在網路上公開處刑。萬一做得不夠好被網暴，我水梨大王的玻璃心可能會承受不住。</p>
+            <p>另外，如果使用過程中有遇到什麼問題，或是有任何使用上的建議，都歡迎跟我說！愛你們！</p>
+          </div>
+
+          <div class="about-signoff">—— 你的好朋友水梨</div>
+        </article>
+      </div>
+      <div class="modal-foot about-modal-foot">
+        <button type="button" id="btnPraisePear" class="pill pill-sm btn-praise-pear hidden">✦ 誇獎水梨一下 <span id="praiseCountBadge" class="count-dot">0</span></button>
+        <button type="button" id="btnCloseAboutFoot" class="btn-primary-rect btn-sm">關閉</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Reading Journal Modal -->
   <div id="journalModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle">
@@ -786,15 +906,52 @@
     </div>
   </div>
 
+  <!-- Friendly No-Key Guidance Modal (Replaces Cold Red Error Banner) -->
+  <div id="noKeyModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="noKeyModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="noKeyModalTitle">尚未設定站內 AI 金鑰</h3>
+        <button type="button" id="btnCloseNoKey" class="close-x" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-content">
+        <p class="modal-note">
+          這台裝置目前還沒有填入免費的 Gemini API Key，所以站內 AI 暫時無法直接連線。別擔心，你可以任選下面其中一種方式繼續：
+        </p>
+        <div class="nokey-choice-grid">
+          <button type="button" id="btnNoKeyOpenSettings" class="journey-next-btn">
+            <span class="journey-next-badge">✦ 方式一・站內直接解讀</span>
+            <strong>貼上我的免費 Gemini Key</strong>
+            <p>免費申請後貼進瀏覽器（僅存在你的裝置、不會上傳），之後就能直接在站內看 AI 解讀。</p>
+          </button>
+          <button type="button" id="btnNoKeyCopyPrompt" class="journey-next-btn">
+            <span class="journey-next-badge">✦ 方式二・完全免設定</span>
+            <strong>一鍵複製完整 Prompt 貼外部 AI</strong>
+            <p>不用申請任何金鑰，直接幫你複製好完整指令，貼到平常用的 ChatGPT 或 Gemini 網頁版即可。</p>
+          </button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btnCloseNoKeyFoot" class="pill pill-sm">先返回看看</button>
+      </div>
+    </div>
+  </div>
+
   <!-- API Key Modal -->
   <div id="apiModal" class="modal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="apiModalTitle">Gemini API 金鑰設定</h3>
+        <h3 id="apiModalTitle">API 設定</h3>
         <button type="button" id="btnCloseModal" class="close-x" aria-label="關閉">✕</button>
       </div>
       <div class="modal-content">
-        <!-- Local RTX 3060 Ollama Engine Switcher (Shown on Local Server) -->
+        <!-- Share Mode Friendly Info (Shown ONLY in SAKI_SHARE_MODE for Friends) -->
+        <div id="shareModeInfoBlock" class="share-mode-info hidden">
+          <strong>✦ 目前已連線至水梨專屬 AI 伺服器</strong>
+          <p>這組連結由水梨本機直接提供免費 AI 算牌，你完全不需要設定或申請任何 API Key，直接點「站內 AI 解讀」即可使用！</p>
+          <p>若剛好遇到伺服器休眠，也隨時可以使用「一鍵複製完整 Prompt」貼到外部免費 AI 解讀。</p>
+        </div>
+
+        <!-- Local RTX 3060 Ollama Engine Switcher (Shown ONLY on Owner's Local Server) -->
         <div id="localEngineBlock" class="local-engine-block hidden">
           <div class="field-block">
             <span class="field-label">AI 解讀引擎（本機專屬開關）</span>
@@ -815,27 +972,41 @@
           </div>
         </div>
 
-        <p class="modal-note">
-          純靜態自用版會將金鑰安全保存在<strong>您這台裝置的瀏覽器 <code>localStorage</code></strong>（完全不會上傳到 GitHub，換手機或電腦第一次開啟貼一次即可記住，隨時可一鍵清除）。
-        </p>
-        <div class="field-block">
-          <label for="customApiKeyInput" class="field-label">您的 Gemini API Key（僅存於本機瀏覽器）</label>
-          <input type="password" id="customApiKeyInput" class="elegant-input" placeholder="AIzaSy..." autocomplete="off" />
+        <!-- Gemini API Key Setup Block (Hidden in Share Mode) -->
+        <div id="geminiKeyBlock">
+          <div class="api-guide-box">
+            <p><strong>想完全免設定？</strong>抽完牌直接按「一鍵複製完整 Prompt」，貼到免費版 ChatGPT 或 Gemini 網頁版即可。</p>
+            <p><strong>想直接在站內看 AI 解讀？</strong>只要 3 步免費設定：</p>
+            <ol class="api-guide-steps">
+              <li>前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a> 登入 Google 帳號。</li>
+              <li>點選「Create API Key」建立並複製你的免費金鑰。</li>
+              <li>貼到下方欄位並點「測試連線」確認沒問題，按下套用即可！</li>
+            </ol>
+          </div>
+          <p class="modal-note">
+            純靜態自用版會將金鑰安全保存在<strong>您這台裝置的瀏覽器 <code>localStorage</code></strong>（完全不會上傳到 GitHub，換手機或電腦第一次開啟貼一次即可記住，隨時可一鍵清除）。
+          </p>
+          <div class="field-block">
+            <label for="customApiKeyInput" class="field-label">您的 Gemini API Key（僅存於本機瀏覽器）</label>
+            <div class="api-key-input-row">
+              <input type="password" id="customApiKeyInput" class="elegant-input" placeholder="AIzaSy..." autocomplete="off" />
+              <button type="button" id="btnTestApiKey" class="pill pill-sm">✦ 測試連線</button>
+            </div>
+            <p id="apiTestFeedback" class="api-test-feedback hidden"></p>
+          </div>
         </div>
-        <p class="modal-note">
-          還沒有金鑰？可至 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio 申請 ↗</a>，或直接使用「一鍵複製完整 Prompt」貼至網頁版 Gemini。
-        </p>
       </div>
-      <div class="modal-foot">
+      <div class="modal-foot" id="apiModalFoot">
         <button type="button" id="btnClearCustomKey" class="pill pill-sm">清除金鑰</button>
         <button type="button" id="btnSaveCustomKey" class="btn-primary-rect btn-sm">套用金鑰</button>
+        <button type="button" id="btnCloseShareModal" class="btn-primary-rect btn-sm hidden">我知道了</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./oracle_engine.js?v=20261225v23"></script>
-  <script src="./app.js?v=20261225v23"></script>
+  <script src="./oracle_engine.js?v=20261228v55"></script>
+  <script src="./app.js?v=20261228v55"></script>
 </body>
 </html>

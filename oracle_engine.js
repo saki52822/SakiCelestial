@@ -7,29 +7,29 @@
 
   function classifyLotTempo(lot) {
     if (!lot) return null;
-    const fortune = String(lot.fortune || lot.meaning || '');
+    const fortune = String(lot.fortune || lot.meaning || '').trim();
     const poem = String(lot.poem || '');
     const combined = `${fortune} ${poem}`;
 
-    if (/(下下|下籤|下平|凶|莫向前|且退|止損|難和合|擱淺|未通)/.test(combined)) {
+    if (fortune === '凶' || fortune === '兇' || /(下下|下籤|下平|莫向前|且退|止損|難和合|擱淺|未通)/.test(combined)) {
       return {
         tempo: 'defensive',
         label: '以靜制動・先守止損',
         summary: '外在時運暫有阻力或隱憂，不宜硬闖硬推，先收斂盤點、避開正面耗損最為有利。',
       };
     }
-    if (/(大吉|上上|上吉|莫遲疑|正當時|通大道|百事宜|可行舟|作乾坤)/.test(combined)) {
+    if (fortune === '大吉' || fortune === '吉' || /(大吉|上上|上吉|莫遲疑|正當時|通大道|百事宜|可行舟|作乾坤)/.test(combined)) {
       return {
         tempo: 'advance',
         label: '順勢推進・把握良機',
         summary: '外在天時與局勢順暢敞開，適合把準備好的行動果斷落地，忌過度猶豫錯失窗口。',
       };
     }
-    if (/(中吉|中上|漸漸|春色|雲開|貴人|回春|終遇)/.test(combined)) {
+    if (['半吉', '小吉', '末小吉', '末吉'].includes(fortune) || /(中吉|中上|漸漸|春色|雲開|貴人|回春|終遇)/.test(combined)) {
       return {
         tempo: 'build',
         label: '先備後動・漸入佳境',
-        summary: '局勢正從醞釀走向明朗，按部就班累積籌碼並善用貴人與轉機節點，後面會越走越順。',
+        summary: '局勢正從醞釀走向明朗，按部就班累積籌碼並善用轉機節點，後面會越走越順。',
       };
     }
     return {
@@ -39,7 +39,7 @@
     };
   }
 
-  function analyzeSpread(cards, systemName = 'Tarot', selectedLot = null, yuelaoLot = null) {
+  function analyzeSpread(cards, systemName = 'Tarot', selectedLot = null, yuelaoLot = null, sensojiLot = null) {
     const total = Array.isArray(cards) ? cards.length : 0;
     if (!kb || total === 0) {
       return { system: systemName, metrics: [], badges: [], insights: [], combos: [], east_synergy: null };
@@ -211,15 +211,20 @@
     }
 
     let eastSynergy = null;
-    const activeLot =
-      selectedLot && selectedLot.poem
-        ? selectedLot
-        : yuelaoLot && yuelaoLot.poem
-        ? yuelaoLot
-        : null;
+    let activeLot = null;
+    let oracleName = '';
+    if (selectedLot && selectedLot.poem) {
+      activeLot = selectedLot;
+      oracleName = '七王爺靈籤';
+    } else if (yuelaoLot && yuelaoLot.poem) {
+      activeLot = yuelaoLot;
+      oracleName = '霞海月老靈籤';
+    } else if (sensojiLot && sensojiLot.poem) {
+      activeLot = sensojiLot;
+      oracleName = '淺草寺觀音籤';
+    }
 
     if (activeLot) {
-      const oracleName = activeLot === selectedLot ? '七王爺靈籤' : '霞海月老靈籤';
       const lotTempo = classifyLotTempo(activeLot);
       if (lotTempo) {
         const et = lotTempo.tempo;
